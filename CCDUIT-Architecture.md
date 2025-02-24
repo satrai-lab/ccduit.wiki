@@ -10,3 +10,7 @@ Bridges the gap between heterogeneous data models and protocols, making integrat
 
 * **Scalability:**
 Supports the addition of new federations and evolving requirements without significant reconfiguration.
+
+![Architecture Overview](https://github.com/satrai-lab/ccduit/blob/main/images/ccduit_architecture.png)
+
+# Core Components 
