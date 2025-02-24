@@ -56,4 +56,4 @@ It consists of the following modules:
 Tasked with enforcing data sharing policies. It ensures that all data exchanges comply with the established rules and regulations of the involved federations.
    2. _**Context Synchronization Module:**_  
 Maintains up-to-date and consistent information across federations, this module synchronizes the contextual information, reflecting any changes or
-updates in real-time. It manages updates efficiently by tracking changes through the structured components of the CE schema – Federation ID, Policy ID, and Data Type. This approach ensures that all federations operate with the latest policies and other interchanged context data, maintaining the integrity and relevance of data exchanges within CCDUIT.
+updates in real-time. This approach ensures that all federations operate with the latest policies and other interchanged context data, maintaining the integrity and relevance of data exchanges within CCDUIT.
