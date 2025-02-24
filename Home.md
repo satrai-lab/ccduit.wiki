@@ -30,7 +30,11 @@ CCDUIT is a growing project and we value the input and involvement of our commun
 
 Don’t forget to explore our [Related Publications](https://satrai-lab.github.io/ccduit/publications/) for more insights and stay updated on our future plans on our [Future Developments](https://satrai-lab.github.io/ccduit/RoadMap/) page
 
-<div style="background-color: #f2dede; border: 1px solid #ebccd1; padding: 10px;">
-  <strong>Caution</strong><br>
-  Please note that this Wiki is a work in progress and there might be missing information that will be added at a later date.
-</div>
+
+***
+
+
+>| **:warning: Caution** |  
+>| --- |
+>| _Please note that this Wiki is a work in progress and there might be missing information that will be added at a later date._ |
+
