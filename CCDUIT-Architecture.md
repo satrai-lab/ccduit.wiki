@@ -59,4 +59,4 @@ Maintains up-to-date and consistent information across federations, this module 
 updates in real-time. This approach ensures that all federations operate with the latest policies and other interchanged context data, maintaining the integrity and relevance of data exchanges within CCDUIT.
 ***
 > [!NOTE]
-> Be sure to read the full paper of CCDUIT for detailed explanation about the architectural design.
+> _**Be sure to read the full paper of CCDUIT for detailed explanation about the architectural design.**_
