@@ -1,4 +1,4 @@
-# Getting Started with CCDUIT
+# **Getting Started with CCDUIT**
 Welcome to the CCDUIT Wiki, a tool designed to facilitate seamless data exchange between federated data space. This quick-start guide will provide:
 * Overview about CCDUIT architecture and its main functionalities.
 * A step-by-step guide to setting up the CCDUITprototype.
@@ -6,7 +6,7 @@ Welcome to the CCDUIT Wiki, a tool designed to facilitate seamless data exchange
 * Links for further understanding and reading.
 * Contact information for any queries or contributions.
 
-# Dependencies
+# **Dependencies**
 Our CCDUIT prototype depends on various technologies and tools including:
 * Mosquitto
 * Orion-LD 
@@ -14,5 +14,5 @@ Our CCDUIT prototype depends on various technologies and tools including:
 * A suitable server or local machine
 * A recent python distribution
 
-# Get CCDUIT! 
+# **Get CCDUIT! **
 Discover the most updated version of CCDUIT on our [Prototype Implementation](https://github.com/satrai-lab/ccduit) page.
