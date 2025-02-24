@@ -14,5 +14,18 @@ Our CCDUIT prototype depends on various technologies and tools including:
 * A suitable server or local machine
 * A recent python distribution
 
-# **Get CCDUIT! **
+# **Get CCDUIT!**
 Discover the most updated version of CCDUIT on our [Prototype Implementation](https://github.com/satrai-lab/ccduit) page.
+
+# **Setting Up CCDUIT**
+* [Getting Started With the CCDUIT prototype](https://satrai-lab.github.io/ccduit/tutorial/)
+*[Installation](https://satrai-lab.github.io/ccduit/tutorial/installation)
+*[Configuration and Usage](https://satrai-lab.github.io/ccduit/tutorial/Configuration%20and%20Usage)
+
+# **Contributing**
+We highly appreciate and welcome contributions! For more information on how to contribute, please visit our [Contact Us](https://satrai-lab.github.io/ccduit/ContactUs/) page.
+
+# **Community**
+CCDUIT is a growing project and we value the input and involvement of our community. If you have any questions, suggestions or just want to chat about CCDUIT, don’t hesitate to get in touch with us via our [Contact Us](https://satrai-lab.github.io/ccduit/ContactUs/) page.
+
+Don’t forget to explore our [Related Publications](https://satrai-lab.github.io/ccduit/publications/) for more insights and stay updated on our future plans on our [Future Developments](https://satrai-lab.github.io/ccduit/RoadMap/) page
