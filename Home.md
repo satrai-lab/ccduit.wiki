@@ -19,8 +19,8 @@ Discover the most updated version of CCDUIT on our [Prototype Implementation](ht
 
 # **Setting Up CCDUIT**
 * [Getting Started With the CCDUIT prototype](https://satrai-lab.github.io/ccduit/tutorial/)
-*[Installation](https://satrai-lab.github.io/ccduit/tutorial/installation)
-*[Configuration and Usage](https://satrai-lab.github.io/ccduit/tutorial/Configuration%20and%20Usage)
+* [Installation](https://satrai-lab.github.io/ccduit/tutorial/installation)
+* [Configuration and Usage](https://satrai-lab.github.io/ccduit/tutorial/Configuration%20and%20Usage)
 
 # **Contributing**
 We highly appreciate and welcome contributions! For more information on how to contribute, please visit our [Contact Us](https://satrai-lab.github.io/ccduit/ContactUs/) page.
