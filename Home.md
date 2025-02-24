@@ -32,9 +32,7 @@ Don’t forget to explore our [Related Publications](https://satrai-lab.github.i
 
 
 ***
+> [!CAUTION]
+>**_Please note that this Wiki is a work in progress and there might be missing information that will be added at a later date._**
 
-
->| **:warning: Caution** |  
->| --- |
->| _Please note that this Wiki is a work in progress and there might be missing information that will be added at a later date._ |
 
