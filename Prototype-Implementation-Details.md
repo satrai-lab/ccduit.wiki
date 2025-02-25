@@ -1,15 +1,38 @@
 # Code Documentation
 ## **Administration API and Gateway API**
+### Context Management Service
 
 The codebase includes a service (`Context_Management_Service.py`) that primarily manages context about the federated data space within CCDUIT. Essentially, it leverages an NGSI-LD based RESTful API to manage context within the knowledge base, which is implemented as an Orion-LD Docker container.
 
 These services hosts the NGSI-LD API responsible for registering, updating, retrieving, and deleting context data for federated data spaces. This includes managing entities such as federations, communities, data models. Additionally, the service implements the bidirectional relationships between these context entities—as illustrated in the diagram below.
 ![property graph diagram](https://github.com/satrai-lab/ccduit/blob/main/images/diagram1.png)
 
-The code also includes another service called `Policy_Management_Service.py`, which is connected to two brokers: the Mosquitto broker, acting as the synergy engine, and Orion-LD broker. We will discuss its details later. This service allows the federation admin to create, delete, and retrieve policies.
+### Policy Management Service
+
+The code also includes another service called `Policy_Management_Service.py`, which is connected to two brokers: the Mosquitto broker, acting as the synergy engine, and Orion-LD broker. We will discuss their details later. This service allows the federation admin to create, delete, and retrieve policies.
 
 When an admin creates a policy entity, it is published on the topic:
 `Federation/urn:ngsi-ld:Federation:{providerFederation_ID}/Policy/urn:ngsi-ld:ContextPolicy:{policy_ID}`
-Additionally, the policy is stored in the knowledge base (KB) using the built-in NGSI-LD API. Each policy entity maintains a relationship with its corresponding federation. The figure below illustrates how a policy is represented in NGSI-LD.
+Additionally, the policy is stored in the knowledge base (KB) using the built-in NGSI-LD API. Each policy entity maintains a relationship with its corresponding federation. 
 
 To update a policy, the admin recreates the policy entity. The existing policy is replaced with the updated version, ensuring that the latest information is reflected. This updated policy is then republished on the designated topic and stored in the knowledge base (KB) using the NGSI-LD API.
+
+The list below illustrates how a policy is represented in NGSI-LD.
+
+`{  
+  "id": "urn:ngsi-ld:ContextPolicy:Policy1",`   
+  `"type": "ContextPolicy",`  
+  `"name": { "type": "Property", "value": "Policy1" },`  
+  `"description": { "type": "Property", "value": "Allows sharing and forwarding data publicly." },`  
+  `"providerFederation": { "type": "Relationship", "object": "Federation1" },`  
+  `"permittedContextTypes": { "type": "Property", "value": ["community", "federation", "policies", "functions", "datamodels"] },`  
+  `"sharingRules": { "type": "Property", "value":`  
+    `              ` `[{ "Federation2": { "canReceive": true, "canForward": true } },`  
+     `             `  `{ "public": { "canReceive": true, "canForward": true } }] },`    
+  `"modificationPolicy": { "type": "Property", "value": { "lastModified": "2025-01-29T10:14:47Z", "modifiedBy": "" } },`  
+  `"Geographic_Restrictions": { "type": "Property", "value": [] }`  
+}`
+
+The policy entity maintains two relationships with the Federation entity. The first, providerFederation, indicates the federation to which the policy belongs. The second, defined within sharingRules, specifies whether the policy allows other federations to receive and forward data. Additionally, a policy can grant public access for receiving and forwarding data.
+
+The figure below illustrates the property graph of the entities in the knowledge base after adding the policy entity.
