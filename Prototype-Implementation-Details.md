@@ -7,6 +7,71 @@ The codebase includes a service (`Context_Management_Service.py`) that primarily
 These services hosts the NGSI-LD API responsible for registering, updating, retrieving, and deleting context data for federated data spaces. This includes managing entities such as federations, communities, data models. Additionally, the service implements the bidirectional relationships between these context entities—as illustrated in the diagram below.
 ![property graph diagram](https://github.com/satrai-lab/ccduit/blob/main/images/diagram1.png)
 
+The lists below illustrates how Federation, Community and DataModel  are represented in NGSI-LD.
+
+***
+
+**Federation NGSI-LD entity:**    
+`{`  
+  `"@context": [`  
+  `             "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
+  `             "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
+  `             ],`  
+  `"id": "urn:ngsi-ld:Federation:Federation2",`  
+  `"type": "Federation",`  
+  `"name": { "type": "Property", "value": "Federation2" },`  
+  `"areaCovered": { "type": "Property", "value": "6000m2" },`  
+  `"includesCommunities": { "type": "Relationship", "object": ["urn:ngsi-ld:Community:Community2"] },`  
+  `"numberOfNodes": { "type": "Property", "value": 1 },`  
+  `"partOfFederation": { "type": "Relationship", "object": [] },`  
+ ` "structure": { "type": "Property", "value": "hierarchical" },`  
+ ` "topology": { "type": "Property", "value": "ring" },`  
+  `"usesConnections": { "type": "Relationship", "object": [] }`  
+`}`
+
+***
+
+**Community NGSI-LD entity:**  
+`{`  
+ `"@context": [`  
+ `              "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
+ `              "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
+ `            ],`  
+  `"id": "urn:ngsi-ld:Community:Community2",`  
+  `"type": "Community",`  
+  `"name": { "type": "Property", "value": "Community2" },`  
+  `"connectionDetails": {`  
+    `                     "type": "Property",`  
+    `                     "value": { "endpoint": "http://localhost:1032/ngsi-ld/v1/entities", "protocol": "HTTP" }`  
+  `                      },`  
+  `"geographicalLocation": { "type": "Property", "value": "" },`  
+  `"hasDataModels": { "type": "Relationship", "object": ["urn:ngsi-ld:DataModel:datamodel2"] },`  
+  `"lastUpdated": { "type": "Property", "value": "2025 10:13:47 GMT" },`  
+  `"origin": { "type": "Property", "value": "France" },`  
+  `"partOfFederation": { "type": "Relationship", "object": ["urn:ngsi-ld:Federation:Federation2"] },`  
+  `"roleInFederation": { "type": "Property", "value": "Weather Data Provider" }`  
+`}`  
+
+***
+
+**DataModel NGSI-LD entity:**   
+`{`  
+  `"@context": [`  
+    `           "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
+    `           "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
+  `            ],`  
+  `"id": "urn:ngsi-ld:DataModel:datamodel2",`  
+  `"type": "DataModel",`  
+  `"name": { "type": "Property", "value": "NGSI-LD" },`  
+  `"description": { "type": "Property", "value": "A metadata schema for weather observations, facilitating semantic interoperability." },`  
+  `"modelFormat": { "type": "Property", "value": "JSON" },`  
+  `"ontology": { "type": "Property", "value": "https://schema.org/Weather" },`  
+  `"ontologyURL": { "type": "Property", "value": "https://schema.org/docs/weather.html" },`  
+  `"ontologyVersion": { "type": "Property", "value": "1.0" },`  
+  `"associated_Communities": { "type": "Relationship", "object": ["urn:ngsi-ld:Community:Community2"] }`  
+`}`  
+ 
+
 ### Policy Management Service
 
 The code also includes another service called `Policy_Management_Service.py`, which is connected to two brokers: the Mosquitto broker, acting as the synergy engine, and Orion-LD broker. We will discuss their details later. This service allows the federation admin to create, delete, and retrieve policies.
@@ -27,8 +92,8 @@ The list below illustrates how a policy is represented in NGSI-LD.
   `"providerFederation": { "type": "Relationship", "object": "Federation1" },`  
   `"permittedContextTypes": { "type": "Property", "value": ["community", "federation", "policies", "functions", "datamodels"] },`  
   `"sharingRules": { "type": "Property", "value":`  
-    `              ` `[{ "Federation2": { "canReceive": true, "canForward": true } },`  
-     `             `  `{ "public": { "canReceive": true, "canForward": true } }] },`    
+    `                 [{ "Federation2": { "canReceive": true, "canForward": true } },`  
+    `                 { "public": { "canReceive": true, "canForward": true } }] },`    
   `"modificationPolicy": { "type": "Property", "value": { "lastModified": "2025-01-29T10:14:47Z", "modifiedBy": "" } },`  
   `"Geographic_Restrictions": { "type": "Property", "value": [] }`  
 }`
@@ -36,3 +101,4 @@ The list below illustrates how a policy is represented in NGSI-LD.
 The policy entity maintains two relationships with the Federation entity. The first, providerFederation, indicates the federation to which the policy belongs. The second, defined within sharingRules, specifies whether the policy allows other federations to receive and forward data. Additionally, a policy can grant public access for receiving and forwarding data.
 
 The figure below illustrates the property graph of the entities in the knowledge base after adding the policy entity.
+![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram2.png)
