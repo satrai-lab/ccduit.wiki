@@ -102,3 +102,30 @@ The policy entity maintains two relationships with the Federation entity. The fi
 
 The figure below illustrates the property graph of the entities in the knowledge base after adding the policy entity.
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram2.png)
+
+### Function Management Service 
+The code also includes a service called `Function_Management_Service.py`, which enables the federation admin to create, update, delete, and retrieve converter functions through the built-in NGSI-LD API, interacting with the knowledge base (KB).
+
+Below, you will find a list illustrating how to represent a function in NGSI-LD, along with the overall property graph after adding the function.
+
+These functions play a crucial role in converting data from one format to another. Each function is designed to be developed by a federation-affiliated developer as a callable function, with the source code stored in `Function_Repository.py`. Once implemented, a user/admin from the federation must register the function’s context, as this context will later be used when initiating a data interaction.
+
+During data interaction, the `check_data_model_mapping` function from this service is invoked to identify a direct mapping. In the future, indirect mappings will also be implemented.
+
+**Function NGSI-LD entity:**  
+`{`  
+  `"@context": [`  
+    `           "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
+    `           "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
+  `             ],`  
+  `"id": "urn:ngsi-ld:Function:convert_ngsi_ld_to_brick1",`  
+  `"type": "Function",`  
+  `"description": { "type": "Property", "value": "Converts NGSI-LD data model to Brick." },`  
+  `"version": { "type": "Property", "value": "1.0" },`  
+  `"callFunction": { "type": "Property", "value": "convert_ngsi_ld_to_brick" },`  
+  `"modelFrom": { "type": "Property", "value": "NGSI-LD" },`  
+  `"modelTo": { "type": "Property", "value": "Brick" },`  
+  `"packages": { "type": "Property", "value": ["rdflib", "datetime", "json"] },`  
+  `"usageGuide": { "type": "Property", "value": "Accepts JSON input, outputs TTL format." }`  
+`}`  
+
