@@ -129,3 +129,9 @@ During data interaction, the `check_data_model_mapping` function from this servi
   `"usageGuide": { "type": "Property", "value": "Accepts JSON input, outputs TTL format." }`  
 `}`  
 
+![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram3.png)
+
+### Collaboration Initiation Service
+this service included in the code as `Initiate_Collaboration_Service.py` its main role is to let the admin of the federation initiate a collaboration with another federation. it initiate a collaboration with other Federation through`send_collaboration_request` function, this service provide many functions in order to make sure that the collaboration process is finished with collaboratin between the two federations or refusal of the collaboration request. 
+but this collaboration cannot be completed without the running of two main monitoring services, `collaboration_monitoring.py` and `Policy_monitoring.py`,
+and since we 
