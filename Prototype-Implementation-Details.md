@@ -132,6 +132,7 @@ During data interaction, the `check_data_model_mapping` function from this servi
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram3.png)
 
 ### Collaboration Initiation Service
-this service included in the code as `Initiate_Collaboration_Service.py` its main role is to let the admin of the federation initiate a collaboration with another federation. it initiate a collaboration with other Federation through`send_collaboration_request` function, this service provide many functions in order to make sure that the collaboration process is finished with collaboratin between the two federations or refusal of the collaboration request. 
-but this collaboration cannot be completed without the running of two main monitoring services, `collaboration_monitoring.py` and `Policy_monitoring.py`,
-and since we 
+The Collaboration Initiation Service, implemented in the `Initiate_Collaboration_Service.py` file, enables the federation administrator to initiate collaboration with another federation. This process is managed through the `send_collaboration_request` function, which creates a **Collaboration request** that is stored in the local knowledge base (KB) and published to the destination federation’s Mosquitto broker on the topic:
+`urn:ngsi-ld:Federation:{receiver_Fed_ID}/Collaboration/requests/{request_id}`
+This service includes several functions to ensure that the collaboration process reaches a definitive outcome—either the successful establishment of collaboration between the two federations or the refusal of the request. However, since this section focuses on the **API aspect** of the service, the additional functions will be discussed later.
+
