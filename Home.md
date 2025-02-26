@@ -35,4 +35,7 @@ Don’t forget to explore our [Related Publications](https://github.com/satrai-l
 > [!CAUTION]
 >**_Please note that this Wiki is a work in progress and there might be missing information that will be added at a later date._**
 
+***
+[Next CCDUIT Architecture](https://github.com/satrai-lab/ccduit/wiki/CCDUIT-Architecture)
+
 
