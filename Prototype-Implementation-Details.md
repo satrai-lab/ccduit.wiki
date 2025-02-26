@@ -25,18 +25,17 @@ The lists below illustrates how Federation, Community and DataModel  are represe
   `             "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
   `             "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
   `             ],`  
-  `"id": "urn:ngsi-ld:Federation:Federation2",`  _// Unique identifier for the federation_  
-  `"type": "Federation",`  // Entity type
-  `"name": { "type": "Property", "value": "Federation2" },` // Name of the federation 
-  `"areaCovered": { "type": "Property", "value": "6000m2" },`  // Geographic area covered by the federation
-  `"includesCommunities": { "type": "Relationship", "object": ["urn:ngsi-ld:Community:Community2"] },`  // Communities that are part of this federation
-  `"numberOfNodes": { "type": "Property", "value": 1 },`  
-  `"partOfFederation": { "type": "Relationship", "object": [] },`  
- ` "structure": { "type": "Property", "value": "hierarchical" },`  
- ` "topology": { "type": "Property", "value": "ring" },`  
-  `"usesConnections": { "type": "Relationship", "object": [] }`  
-`}`
-Note that the `"usesConnections"` relationship is starting with empty table values and it will be filled automatically later when a data interaction is created. 
+  `"id": "urn:ngsi-ld:Federation:Federation2",   `  _// Unique identifier for the federation_    
+  `"type": "Federation",`  // Entity type  
+  `"name": { "type": "Property", "value": "Federation2" },   ` _// Name of the federation_   
+  `"areaCovered": { "type": "Property", "value": "6000m2" },   `  _// Geographic area covered by the federation_  
+  `"includesCommunities": { "type": "Relationship", "object": ["urn:ngsi-ld:Community:Community2"] },   `  _// Communities that are part of this federation_  
+  `"numberOfNodes": { "type": "Property", "value": 1 },   ` _// Number of communities in the federation_    
+  `"partOfFederation": { "type": "Relationship", "object": [] },   `  _// If this federation is part of a larger federation (empty if independent)_  
+ ` "structure": { "type": "Property", "value": "hierarchical" },   `  _// Structural organization of the federation (e.g., hierarchical, flat)_  
+ ` "topology": { "type": "Property", "value": "ring" },   ` // _Network topology of the federation (e.g., mesh, ring, star)_   
+  `"usesConnections": { "type": "Relationship", "object": [] }   `   _// Initially empty; will be updated automatically when a data interaction is created_
+
 ***
 
 **Community NGSI-LD entity:**  
@@ -45,19 +44,21 @@ Note that the `"usesConnections"` relationship is starting with empty table valu
  `              "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
  `              "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
  `            ],`  
-  `"id": "urn:ngsi-ld:Community:Community2",`  
-  `"type": "Community",`  
-  `"name": { "type": "Property", "value": "Community2" },`  
+  `"id": "urn:ngsi-ld:Community:Community2",   `  _// Unique identifier for the community_  
+  `"type": "Community",   `  _// Entity type_  
+  `"name": { "type": "Property", "value": "Community2" },   ` _// Name of the community_   
   `"connectionDetails": {`  
     `                     "type": "Property",`  
-    `                     "value": { "endpoint": "http://localhost:1032/ngsi-ld/v1/entities", "protocol": "HTTP" }`  
+    `                     "value":`   
+    `                             { "endpoint": "http://localhost:1032/ngsi-ld/v1/entities",`  _// The endpoint where this community's actual data resides_  
+    `                              "protocol": "HTTP" }` _// Communication protocol used for data exchange_   
   `                      },`  
-  `"geographicalLocation": { "type": "Property", "value": "" },`  
-  `"hasDataModels": { "type": "Relationship", "object": ["urn:ngsi-ld:DataModel:datamodel2"] },`  
-  `"lastUpdated": { "type": "Property", "value": "2025 10:13:47 GMT" },`  
-  `"origin": { "type": "Property", "value": "France" },`  
-  `"partOfFederation": { "type": "Relationship", "object": ["urn:ngsi-ld:Federation:Federation2"] },`  
-  `"roleInFederation": { "type": "Property", "value": "Weather Data Provider" }`  
+  `"geographicalLocation": { "type": "Property", "value": "" },   `  _// Optional field for geographic details_  
+  `"hasDataModels": { "type": "Relationship", "object": ["urn:ngsi-ld:DataModel:datamodel2"] },   ` _// Associated data models_ 
+  `"lastUpdated": { "type": "Property", "value": "2025 10:13:47 GMT" },   `  _// Timestamp of the last update_  
+  `"origin": { "type": "Property", "value": "France" },   `  _// Country or location where the community originates_
+  `"partOfFederation": { "type": "Relationship", "object": ["urn:ngsi-ld:Federation:Federation2"] },   `  _// Federation to which this community belongs_  
+  `"roleInFederation": { "type": "Property", "value": "Weather Data Provider" }   `  _// Community's role within the federation_  
 `}`  
 
 ***
@@ -68,15 +69,15 @@ Note that the `"usesConnections"` relationship is starting with empty table valu
     `           "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
     `           "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
   `            ],`  
-  `"id": "urn:ngsi-ld:DataModel:datamodel2",`  
-  `"type": "DataModel",`  
-  `"name": { "type": "Property", "value": "NGSI-LD" },`  
+  `"id": "urn:ngsi-ld:DataModel:datamodel2",   ` _// Unique identifier for the data model_    
+  `"type": "DataModel",   ` _// Entity type_   
+  `"name": { "type": "Property", "value": "NGSI-LD" },   `  _// Name of the data model_  
   `"description": { "type": "Property", "value": "A metadata schema for weather observations, facilitating semantic interoperability." },`  
-  `"modelFormat": { "type": "Property", "value": "JSON" },`  
-  `"ontology": { "type": "Property", "value": "https://schema.org/Weather" },`  
-  `"ontologyURL": { "type": "Property", "value": "https://schema.org/docs/weather.html" },`  
-  `"ontologyVersion": { "type": "Property", "value": "1.0" },`  
-  `"associated_Communities": { "type": "Relationship", "object": ["urn:ngsi-ld:Community:Community2"] }`  
+  `"modelFormat": { "type": "Property", "value": "JSON" },   `_// Format in which the model is represented_    
+  `"ontology": { "type": "Property", "value": "https://schema.org/Weather" },   `  _// Ontology defining the data model's semantics_    
+  `"ontologyURL": { "type": "Property", "value": "https://schema.org/docs/weather.html" },   `  _// URL linking to ontology documentation_  
+  `"ontologyVersion": { "type": "Property", "value": "1.0" },   ` _// Version of the ontology used_   
+  `"associated_Communities": { "type": "Relationship", "object": ["urn:ngsi-ld:Community:Community2"] }   `  _// Communities using this data model_  
 `}`  
  
 
@@ -93,18 +94,27 @@ To update a policy, the admin recreates the policy entity. The existing policy i
 The list below illustrates how a policy is represented in NGSI-LD.
 
 `{  
-  "id": "urn:ngsi-ld:ContextPolicy:Policy1",`   
-  `"type": "ContextPolicy",`  
-  `"name": { "type": "Property", "value": "Policy1" },`  
+  "id": "urn:ngsi-ld:ContextPolicy:Policy1",   ` // _Unique identifier for the policy_  
+  `"type": "ContextPolicy",   `  _// Entity type_  
+  `"name": { "type": "Property", "value": "Policy1" },   `  _// Name of the policy_  
   `"description": { "type": "Property", "value": "Allows sharing and forwarding data publicly." },`  
-  `"providerFederation": { "type": "Relationship", "object": "Federation1" },`  
-  `"permittedContextTypes": { "type": "Property", "value": ["community", "federation", "policies", "functions", "datamodels"] },`  
+  `"providerFederation": { "type": "Relationship", "object": "Federation1" },   ` _// Federation that owns this policy_    
+  `"permittedContextTypes": { "type": "Property",`   
+`                             "value": `  
+`                                      ["community",`  
+`                                       "federation",`   
+`                                       "policies", `  
+`                                       "functions",`   
+`                                       "datamodels"] },   `_// Types of contexts this policy allow to share_  
   `"sharingRules": { "type": "Property", "value":`  
-    `                 [{ "Federation2": { "canReceive": true, "canForward": true } },`  
-    `                 { "public": { "canReceive": true, "canForward": true } }] },`    
-  `"modificationPolicy": { "type": "Property", "value": { "lastModified": "2025-01-29T10:14:47Z", "modifiedBy": "" } },`  
-  `"Geographic_Restrictions": { "type": "Property", "value": [] }`  
-}`
+    `                 [{ "Federation2": { "canReceive": true, "canForward": true } },   ` _// Defines sharing permissions with Federation2_   
+    `                 { "public": { "canReceive": true, "canForward": true } }] },   `  _// Allows public data sharing and forwarding_     
+  `"modificationPolicy": { "type": "Property",`   
+`                          "value":`   
+`                                 { "lastModified": "2025-01-29T10:14:47Z",   ` _// Timestamp of the last modification_  
+ `                                  "modifiedBy": "" } },   `  _// Admin or system modifying the policy_  
+  `"Geographic_Restrictions": { "type": "Property", "value": [] }   `  _// Geographic limitations for applying this policy (empty means no restrictions)_   
+`}`
 
 The policy entity maintains two relationships with the Federation entity. The first, providerFederation, indicates the federation to which the policy belongs. The second, defined within sharingRules, specifies whether the policy allows other federations to receive and forward data. Additionally, a policy can grant public access for receiving and forwarding data.
 
@@ -126,15 +136,15 @@ During data interaction, the `check_data_model_mapping` function from this servi
     `           "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
     `           "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
   `             ],`  
-  `"id": "urn:ngsi-ld:Function:convert_ngsi_ld_to_brick1",`  
-  `"type": "Function",`  
-  `"description": { "type": "Property", "value": "Converts NGSI-LD data model to Brick." },`  
-  `"version": { "type": "Property", "value": "1.0" },`  
-  `"callFunction": { "type": "Property", "value": "convert_ngsi_ld_to_brick" },`  
-  `"modelFrom": { "type": "Property", "value": "NGSI-LD" },`  
-  `"modelTo": { "type": "Property", "value": "Brick" },`  
-  `"packages": { "type": "Property", "value": ["rdflib", "datetime", "json"] },`  
-  `"usageGuide": { "type": "Property", "value": "Accepts JSON input, outputs TTL format." }`  
+  `"id": "urn:ngsi-ld:Function:convert_ngsi_ld_to_brick1",   `  _// Unique identifier for the function_  
+  `"type": "Function",  `  _// Entity type_  
+  `"description": { "type": "Property", "value": "Converts NGSI-LD data model to Brick." },   `_// Function purpose_    
+  `"version": { "type": "Property", "value": "1.0" },   ` _// Version of the function_   
+  `"callFunction": { "type": "Property", "value": "convert_ngsi_ld_to_brick" },  `  _// Function name to be executed in data interaction_  
+  `"modelFrom": { "type": "Property", "value": "NGSI-LD" },   `  _// Source data model_  
+  `"modelTo": { "type": "Property", "value": "Brick" },   `  _// Target data model_  
+  `"packages": { "type": "Property", "value": ["rdflib", "datetime", "json"] },   ` _// Required dependencies/packages_   
+  `"usageGuide": { "type": "Property", "value": "Accepts JSON input, outputs TTL format." }   ` _// Instructions for using the function_   
 `}`  
 
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram3.png)
@@ -156,17 +166,17 @@ Once the entity is created, relationships with other entities are established, d
     `           "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
     `           "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
   `            ],`  
-  `"id": "urn:ngsi-ld:CommunityInteraction:Community2:Community1:80c250ce",`  
-  `"type": "CommunityInteraction",`  
-  `"connectionStatus": { "type": "Property", "value": "active" },`  
-  `"connectionType": { "type": "Property", "value": "community" },`  
-  `"initiatedBy": { "type": "Property", "value": "urn:ngsi-ld:Federation:Federation1" },`  
-  `"SourceSpecificPath": { "type": "Property", "value": "/?type=OccupancyReading" },`  
-  `"TargetSpecificPath": { "type": "Property", "value": "community2/occupancy" },`  
-  `"fromC": { "type": "Property", "value": "Community2" },`  
-  `"towardsC": { "type": "Property", "value": "Community1" },`  
-  `"processId": { "type": "Property", "value": 29828 },`  
-  `"source_data_model": { "type": "Property", "value": "NGSI-LD" },`  
-  `"target_data_model": { "type": "Property", "value": "Brick" }`  
-`}`  
+  `"id": "urn:ngsi-ld:CommunityInteraction:Community2:Community1:80c250ce",   `  _// Unique identifier for the community interaction_  
+  `"type": "CommunityInteraction",   `   _// Entity type_  
+  `"connectionStatus": { "type": "Property", "value": "active" },   `  _// Status of the interaction (e.g., active, inactive)_    
+  `"connectionType": { "type": "Property", "value": "community" },   `  _// Indicates that this interaction occurs between two communities_    
+  `"initiatedBy": { "type": "Property", "value": "urn:ngsi-ld:Federation:Federation1" },   ` _// Federation that initiated the interaction_     
+  `"SourceSpecificPath": { "type": "Property", "value": "/?type=OccupancyReading" },   `  _// Path for retrieving source data_  
+  `"TargetSpecificPath": { "type": "Property", "value": "community2/occupancy" },   `  _// Path for storing/transmitting data to the target_  
+  `"fromC": { "type": "Property", "value": "Community2" },   ` _// Source community providing the source data_   
+  `"towardsC": { "type": "Property", "value": "Community1" },   ` _// Target community receiving the data (belongs to the initiating federation)_    
+  `"processId": { "type": "Property", "value": 29828 },   ` _// ID of the interaction process handling the lifecycle of the interaction_   
+  `"source_data_model": { "type": "Property", "value": "NGSI-LD" },   `_// Data model used by the source community_   
+  `"target_data_model": { "type": "Property", "value": "Brick" }   `  _// Data model used by the target community_  
+`}`    
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram4.png)
