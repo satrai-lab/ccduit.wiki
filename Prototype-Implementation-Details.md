@@ -2,14 +2,14 @@
 ## Knowledge Base KB
 Before exploring the details of the API modules, it's essential to first discuss the storage unit, as every API interacts with it to manage and store the context it is responsible for.
 
-In **CCDUIT**, all context is represented using the _NGSI-LD data model_ in _JSON-LD format_. To handle this efficiently, **the Knowledge Base (KB)** has been implemented as an **Orion-LD Docker container**, using the latest available version (`fiware/orion-ld:1.0.0`). This container provides a **built-in NGSI-LD API**, supporting CRUD operations to manage context.
+In **CCDUIT**, all context is represented using the **NGSI-LD data model** in **JSON-LD format**. To handle this efficiently, **the Knowledge Base (KB)** has been implemented as an **Orion-LD Docker container**, using the latest available version (`fiware/orion-ld:1.0.0`). This container provides a **built-in NGSI-LD API**, supporting CRUD operations to manage context.
 
 When data is posted to **Orion-LD**, it is efficiently stored in a **MongoDB Docker container** (`mongo:3.6`), which serves as its backend storage. **Orion-LD** optimizes data handling within **MongoDB**, reducing the complexity of database management and ensuring seamless integration with **context management APIs**. This setup enables a streamlined development process, allowing us to focus on API functionalities without dealing with low-level database operations.
 
 ### NGSI-LD Framework
-As discussed, our software is built on the **NGSI-LD framework**. To better understand the following sections, we encourage you to familiarize yourself with **NGSI-LD**.
+As discussed, our software is built on the **NGSI-LD** **framework**. To better understand the following sections, we encourage you to familiarize yourself with **NGSI-LD**.
 
-**NGSI-LD** is a **comprehensive framework** that includes the _NGSI-LD Context Brok_er, with a focus on the **Orion-LD** Context Broker. This broker provides a **built-in NGSI-LD API**, a **RESTful API** that queries data represented in the **NGSI-LD data model**, primarily in **JSON-LD** format. The actual data is stored in a **MongoDB** database.
+**NGSI-LD** is a **comprehensive framework** that includes the **NGSI-LD Context Broker**, with a focus on the **Orion-LD** Context Broker. This broker provides a **built-in NGSI-LD API**, a **RESTful API** that queries data represented in the **NGSI-LD data model**, primarily in **JSON-LD** format. The actual data is stored in a **MongoDB** database.
 
 Within this framework, **NGSI-LD entities** follow a structured format where `id`, `type`, and `@context` are mandatory fields. These entities are designed to ensure semantic interoperability within the ecosystem.
 
