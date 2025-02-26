@@ -204,4 +204,4 @@ Once the entity is created, relationships with other entities are established, d
   `"source_data_model": { "type": "Property", "value": "NGSI-LD" },   `_// Data model used by the source community_   
   `"target_data_model": { "type": "Property", "value": "Brick" }   `  _// Data model used by the target community_  
 `}`    
-
+![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram6.png)
