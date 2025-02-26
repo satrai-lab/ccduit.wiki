@@ -1,4 +1,13 @@
 # Code Documentation
+Our software is built on the **NGSI-LD framework**. To better understand the following sections, we encourage you to familiarize yourself with NGSI-LD.
+
+**NGSI-LD** is a comprehensive **framework** that includes the **NGSI-LD Context Broker**, specifically focusing on the **Orion-LD** Context Broker. This broker provides a **built-in NGSI-LD API**, a **RESTful API** designed to query data represented in the **NGSI-LD data model**, primarily in **JSON-LD** format. The actual data is stored as JSON in a **MongoDB** database.
+
+Within this framework, NGSI-LD entities follow a structured representation where `id`, `type`, and `@context` are mandatory fields. These entities adhere to the NGSI-LD data model, ensuring semantic interoperability.
+
+For a deeper understanding of NGSI-LD, its framework, and the importance of the @context property in entity representation, refer to this [detailed guide](https://ngsi-ld-tutorials.readthedocs.io/en/latest/index.html).
+
+
 ## **Administration API and Gateway API**
 ### Context Management Service
 
@@ -8,7 +17,6 @@ These services hosts the NGSI-LD API responsible for registering, updating, retr
 ![property graph diagram](https://github.com/satrai-lab/ccduit/blob/main/images/diagram1.png)
 
 The lists below illustrates how Federation, Community and DataModel  are represented in NGSI-LD.
-
 ***
 
 **Federation NGSI-LD entity:**    
@@ -17,18 +25,18 @@ The lists below illustrates how Federation, Community and DataModel  are represe
   `             "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
   `             "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
   `             ],`  
-  `"id": "urn:ngsi-ld:Federation:Federation2",`  
-  `"type": "Federation",`  
-  `"name": { "type": "Property", "value": "Federation2" },`  
-  `"areaCovered": { "type": "Property", "value": "6000m2" },`  
-  `"includesCommunities": { "type": "Relationship", "object": ["urn:ngsi-ld:Community:Community2"] },`  
+  `"id": "urn:ngsi-ld:Federation:Federation2",`  _// Unique identifier for the federation_  
+  `"type": "Federation",`  // Entity type
+  `"name": { "type": "Property", "value": "Federation2" },` // Name of the federation 
+  `"areaCovered": { "type": "Property", "value": "6000m2" },`  // Geographic area covered by the federation
+  `"includesCommunities": { "type": "Relationship", "object": ["urn:ngsi-ld:Community:Community2"] },`  // Communities that are part of this federation
   `"numberOfNodes": { "type": "Property", "value": 1 },`  
   `"partOfFederation": { "type": "Relationship", "object": [] },`  
  ` "structure": { "type": "Property", "value": "hierarchical" },`  
  ` "topology": { "type": "Property", "value": "ring" },`  
   `"usesConnections": { "type": "Relationship", "object": [] }`  
 `}`
-
+Note that the `"usesConnections"` relationship is starting with empty table values and it will be filled automatically later when a data interaction is created. 
 ***
 
 **Community NGSI-LD entity:**  
