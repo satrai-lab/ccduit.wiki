@@ -1,12 +1,19 @@
 # Code Documentation
-Our software is built on the **NGSI-LD framework**. To better understand the following sections, we encourage you to familiarize yourself with NGSI-LD.
+## Knowledge Base KB
+Before exploring the details of the API modules, it's essential to first discuss the storage unit, as every API interacts with it to manage and store the context it is responsible for.
 
-**NGSI-LD** is a comprehensive **framework** that includes the **NGSI-LD Context Broker**, specifically focusing on the **Orion-LD** Context Broker. This broker provides a **built-in NGSI-LD API**, a **RESTful API** designed to query data represented in the **NGSI-LD data model**, primarily in **JSON-LD** format. The actual data is stored as JSON in a **MongoDB** database.
+In **CCDUIT**, all context is represented using the _NGSI-LD data model_ in _JSON-LD format_. To handle this efficiently, **the Knowledge Base (KB)** has been implemented as an **Orion-LD Docker container**, using the latest available version (`fiware/orion-ld:1.0.0`). This container provides a **built-in NGSI-LD API**, supporting CRUD operations to manage context.
 
-Within this framework, NGSI-LD entities follow a structured representation where `id`, `type`, and `@context` are mandatory fields. These entities adhere to the NGSI-LD data model, ensuring semantic interoperability.
+When data is posted to **Orion-LD**, it is efficiently stored in a **MongoDB Docker container** (`mongo:3.6`), which serves as its backend storage. **Orion-LD** optimizes data handling within **MongoDB**, reducing the complexity of database management and ensuring seamless integration with **context management APIs**. This setup enables a streamlined development process, allowing us to focus on API functionalities without dealing with low-level database operations.
 
-For a deeper understanding of NGSI-LD, its framework, and the importance of the @context property in entity representation, refer to this [detailed guide](https://ngsi-ld-tutorials.readthedocs.io/en/latest/index.html).
+### NGSI-LD Framework
+As discussed, our software is built on the **NGSI-LD framework**. To better understand the following sections, we encourage you to familiarize yourself with **NGSI-LD**.
 
+**NGSI-LD** is a **comprehensive framework** that includes the _NGSI-LD Context Brok_er, with a focus on the **Orion-LD** Context Broker. This broker provides a **built-in NGSI-LD API**, a **RESTful API** that queries data represented in the **NGSI-LD data model**, primarily in **JSON-LD** format. The actual data is stored in a **MongoDB** database.
+
+Within this framework, **NGSI-LD entities** follow a structured format where `id`, `type`, and `@context` are mandatory fields. These entities are designed to ensure semantic interoperability within the ecosystem.
+
+For a deeper understanding of **NGSI-LD**, its framework, and the importance of the `@context` property in entity representation, refer to this [detailed guide](https://ngsi-ld-tutorials.readthedocs.io/en/latest/index.html).
 
 ## **Administration API and Gateway API**
 ### Context Management Service
