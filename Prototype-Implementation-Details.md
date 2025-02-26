@@ -212,3 +212,19 @@ The `app.py` module serves as the **FastAPI** application within the software, p
 It does not contain any business logic; instead, it facilitates communication by handling user requests on one side and delegating them to the **business and data access layers** on the other. This structure ensures a clear separation of concerns and maintains a modular, scalable architecture.this is the module in the software that hosts a fastAPI, where ut allows user/admin to interact with, this is the user api layer that does not include any logic it interact with the user from a side and with the services that act as a buisiness and data access layer on the other side.  
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/API_Sevice.png)
 
+## Synergy Engine
+The **Synergy Engine** is a crucial component implemented through three distinct modules:  
+`collaboration_monitoring.py`  
+`policy_monitoring.py`  
+`MQTT_Bridge.py`  
+
+These modules work together to ensure **context and policy synchronization** during the **collaboration** and **interaction** processes.   
+
+At its core, the Synergy Engine is a Mosquitto broker, running as a Docker container, with these modules interacting with it to fulfill its primary role.    
+
+Currently, **only policy synchronization has been implemented**, while **context synchronization** is yet to be developed.    
+
+To explain the implementation of each module, we will consider two key phases:  
+**1. Collaboration Phase**  
+**2. Interaction Handling Phase**  
+### 1. Collaboration Phase
