@@ -157,9 +157,27 @@ During data interaction, the `check_data_model_mapping` function from this servi
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram3.png)
 
 ### Collaboration Initiation Service
-The Collaboration Initiation Service, implemented in the `Initiate_Collaboration_Service.py` file, enables the federation administrator to initiate collaboration with another federation. This process is managed through the `send_collaboration_request` function, which creates a **Collaboration request** that is stored in the local knowledge base (KB) and published to the destination federation’s Mosquitto broker on the topic:
+The Collaboration Initiation Service, implemented in the `Initiate_Collaboration_Service.py` file, allows the **federation administrator** to initiate collaboration with another federation. This process is managed through the `send_collaboration_request` function, which creates a **Collaboration Request** that is both **stored in the local knowledge base (KB)** and **published to the destination federation’s Mosquitto broker** on the following topic:
 `urn:ngsi-ld:Federation:{receiver_Fed_ID}/Collaboration/requests/{request_id}`
-This service includes several functions to ensure that the collaboration process reaches a definitive outcome—either the successful establishment of collaboration between the two federations or the refusal of the request. However, since this section focuses on the **API aspect** of the service, the additional functions will be discussed later. 
+This service includes multiple functions to ensure that the collaboration process reaches a clear outcome—either a successful collaboration establishment or a request refusal. However, as this section focuses on the **API aspect**, the additional functionalities will be discussed later.
+
+When an admin creates a **collaboration request**, a corresponding **NGSI-LD request entity** is generated and stored in the **KB**, ensuring that the interaction is managed efficiently within the federation framework.  
+
+`{`  
+  `"id": "urn:ngsi-ld:CollaborationRequest:339db4be-fe67-42dd-a770-459da7c9aadf",`  
+  `"type": "CollaborationRequest",`  
+  `"policiesTopics": { "type": "Relationship", "object": ["Federation/urn:ngsi-ld:Federation:Federation2/Policy/urn:ngsi-ld:ContextPolicy:Policy2"] },  
+ ` _// To be discussed later_    
+  `"policyID": { "type": "Property", "value": "urn:ngsi-ld:ContextPolicy:Policy1" },   `_// Policy to be respected by the destination federation_  
+  `"receiver": { "type": "Property", "value": "urn:ngsi-ld:Federation:Federation2" },   ` _// Federation receiving the request_  
+  `"requestDetails": { "type": "Property", "value": "Federation1 sends Collaboration Request to Federation2" },   ` _// Description of the request_  
+  `"sender": { "type": "Property", "value": "urn:ngsi-ld:Federation:Federation1" },   `  _// Federation initiating the request_  
+  `"senderAddress": { "type": "Property", "value": "localhost:1884" },  `_// Address of the sender, used by the receiver federation to post its collaboration response_  
+  `"timestamp": { "type": "Property", "value": "2025-01-29T10:18:38Z" },   `_// Timestamp of the request_  
+  `"status": { "type": "Property", "value": "Pending" }   `_// Current status of the request (e.g., Pending, Active, Refused); will be updated automatically based on the corresponding response_  
+`}`  
+ 
+
 
 ### Interaction Handling Service
 The `Interaction_Handling_Service.py` is a service that manages various functionalities related to data interactions. It enables a federation's user or admin to initiate an interaction, requesting data from a community within a collaborating federation. The retrieved data is then delivered to a specific community within the requesting federation. While CCDUIT automates this interaction, we will discuss its details later.
