@@ -228,3 +228,4 @@ To explain the implementation of each module, we will consider two key phases:
 **1. Collaboration Phase**  
 **2. Interaction Handling Phase**  
 ### 1. Collaboration Phase
+As already dicussed in the [CollaborationI nitiation Service section](https://github.com/satrai-lab/ccduit/wiki/Prototype-Implementation-Details#collaboration-initiation-service)
