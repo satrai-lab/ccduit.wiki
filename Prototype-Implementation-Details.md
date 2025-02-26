@@ -177,7 +177,7 @@ When an admin creates a **collaboration request**, a corresponding **NGSI-LD req
   `"status": { "type": "Property", "value": "Pending" }   `_// Current status of the request (e.g., Pending, Active, Refused); will be updated automatically based on the corresponding response_  
 `}`  
  
-
+![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram5.png)
 
 ### Interaction Handling Service
 The `Interaction_Handling_Service.py` is a service that manages various functionalities related to data interactions. It enables a federation's user or admin to initiate an interaction, requesting data from a community within a collaborating federation. The retrieved data is then delivered to a specific community within the requesting federation. While CCDUIT automates this interaction, we will discuss its details later.
@@ -204,4 +204,4 @@ Once the entity is created, relationships with other entities are established, d
   `"source_data_model": { "type": "Property", "value": "NGSI-LD" },   `_// Data model used by the source community_   
   `"target_data_model": { "type": "Property", "value": "Brick" }   `  _// Data model used by the target community_  
 `}`    
-![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram4.png)
+
