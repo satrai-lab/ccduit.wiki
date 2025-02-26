@@ -136,3 +136,30 @@ The Collaboration Initiation Service, implemented in the `Initiate_Collaboration
 `urn:ngsi-ld:Federation:{receiver_Fed_ID}/Collaboration/requests/{request_id}`
 This service includes several functions to ensure that the collaboration process reaches a definitive outcome—either the successful establishment of collaboration between the two federations or the refusal of the request. However, since this section focuses on the **API aspect** of the service, the additional functions will be discussed later.
 
+### Interaction Handling Service
+The `Interaction_Handling_Service.py` is a service that manages various functionalities related to data interactions. It enables a federation's user or admin to initiate an interaction, requesting data from a community within a collaborating federation. The retrieved data is then delivered to a specific community within the requesting federation. While CCDUIT automates this interaction, we will discuss its details later.
+
+For now, our focus is on the **API aspect** of the service, which allows users to create, remove, and retrieve interactions using the `built-in NGSI-LD API`. When an interaction is initiated, an `Interaction` entity is created, represented in NGSI-LD, and stored in the knowledge base (KB). The representation of this entity is shown in the list below.
+
+Once the entity is created, relationships with other entities are established, dynamically updating the overall property graph, as illustrated in the figure below.
+
+`{`  
+  `"@context": [`  
+    `           "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
+    `           "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
+  `],`  
+  `"id": "urn:ngsi-ld:CommunityInteraction:Community2:Community1:80c250ce",`  
+  `"type": "CommunityInteraction",`  
+  `"connectionStatus": { "type": "Property", "value": "active" },`  
+  `"connectionType": { "type": "Property", "value": "community" },`  
+  `"initiatedBy": { "type": "Property", "value": "urn:ngsi-ld:Federation:Federation1" },`  
+  `"SourceSpecificPath": { "type": "Property", "value": "/?type=OccupancyReading" },`  
+  `"TargetSpecificPath": { "type": "Property", "value": "community2/occupancy" },`  
+  `"fromC": { "type": "Property", "value": "Community2" },`  
+  `"towardsC": { "type": "Property", "value": "Community1" },`  
+  `"processId": { "type": "Property", "value": 29828 },`  
+  `"source_data_model": { "type": "Property", "value": "NGSI-LD" },`  
+  `"target_data_model": { "type": "Property", "value": "Brick" }`  
+`}`  
+
+
