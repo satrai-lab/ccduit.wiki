@@ -209,6 +209,6 @@ Once the entity is created, relationships with other entities are established, d
 ### `app.py`
 The `app.py` module serves as the **FastAPI** application within the software, providing the **user API layer**. This module acts as an **interface** between the **user/admin** and the mentioned **services**, ensuring seamless interaction.
 
-It does not contain any business logic; instead, it facilitates communication by handling user requests on one side and delegating them to the **business and data access layers** on the other. This structure ensures a clear separation of concerns and maintains a modular, scalable architecture.this is the module in the software that hosts a fastAPI, where ut allows user/admin to interact with, this is the user api layer that does not include any logic it interact with the user from a side and with the services that act as a buisiness and data access layer on the other side.
+It does not contain any business logic; instead, it facilitates communication by handling user requests on one side and delegating them to the **business and data access layers** on the other. This structure ensures a clear separation of concerns and maintains a modular, scalable architecture.this is the module in the software that hosts a fastAPI, where ut allows user/admin to interact with, this is the user api layer that does not include any logic it interact with the user from a side and with the services that act as a buisiness and data access layer on the other side.  
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/API_Sevice.png)
 
