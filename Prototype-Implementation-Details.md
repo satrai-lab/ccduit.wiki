@@ -134,7 +134,7 @@ During data interaction, the `check_data_model_mapping` function from this servi
 ### Collaboration Initiation Service
 The Collaboration Initiation Service, implemented in the `Initiate_Collaboration_Service.py` file, enables the federation administrator to initiate collaboration with another federation. This process is managed through the `send_collaboration_request` function, which creates a **Collaboration request** that is stored in the local knowledge base (KB) and published to the destination federation’s Mosquitto broker on the topic:
 `urn:ngsi-ld:Federation:{receiver_Fed_ID}/Collaboration/requests/{request_id}`
-This service includes several functions to ensure that the collaboration process reaches a definitive outcome—either the successful establishment of collaboration between the two federations or the refusal of the request. However, since this section focuses on the **API aspect** of the service, the additional functions will be discussed later.
+This service includes several functions to ensure that the collaboration process reaches a definitive outcome—either the successful establishment of collaboration between the two federations or the refusal of the request. However, since this section focuses on the **API aspect** of the service, the additional functions will be discussed later. 
 
 ### Interaction Handling Service
 The `Interaction_Handling_Service.py` is a service that manages various functionalities related to data interactions. It enables a federation's user or admin to initiate an interaction, requesting data from a community within a collaborating federation. The retrieved data is then delivered to a specific community within the requesting federation. While CCDUIT automates this interaction, we will discuss its details later.
@@ -147,7 +147,7 @@ Once the entity is created, relationships with other entities are established, d
   `"@context": [`  
     `           "https://raw.githubusercontent.com/NiematKhoder/test/main/Context.json",`  
     `           "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.6.jsonld"`  
-  `],`  
+  `            ],`  
   `"id": "urn:ngsi-ld:CommunityInteraction:Community2:Community1:80c250ce",`  
   `"type": "CommunityInteraction",`  
   `"connectionStatus": { "type": "Property", "value": "active" },`  
@@ -161,5 +161,4 @@ Once the entity is created, relationships with other entities are established, d
   `"source_data_model": { "type": "Property", "value": "NGSI-LD" },`  
   `"target_data_model": { "type": "Property", "value": "Brick" }`  
 `}`  
-
-
+![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram4.png)
