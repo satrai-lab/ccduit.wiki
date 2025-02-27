@@ -118,9 +118,9 @@ We will set up:
 
 By following these steps, you'll establish a simple interaction between the two federations, enabling seamless data exchange.
 
-## Installation and Configuration
+### Installation and Configuration
 
-### Step 1: Download the Source Code
+**Step 1: Download the Source Code**
 
 1. Download the provided source code archive.
 2. Extract the archive into **separate directories**, each corresponding to one **'CCduit' node** for each federation described below.  
@@ -133,7 +133,7 @@ By following these steps, you'll establish a simple interaction between the two 
 
 ---
 
-### Step 2: Run the Application
+**Step 2: Run the Application**
 
 1. **Open a terminal** in the directory of the **'CCduit' node** you wish to configure.
 
@@ -147,8 +147,6 @@ By following these steps, you'll establish a simple interaction between the two 
      ```python
      Api_port = 5001  # Federation 1
      Api_port = 5002  # Federation 2
-     Api_port = 5003  # Federation 3
-     Api_port = 5004  # Federation 4
      ```
 
 3. **Run the application for each federation:**
@@ -165,9 +163,9 @@ By following these steps, you'll establish a simple interaction between the two 
 
 ---
 
-### Example Configuration for Each Federation
+**Example Configuration for Each Federation**
 
-#### Federation 1
+* **Federation 1**
 
 ```json
 {
@@ -178,7 +176,7 @@ By following these steps, you'll establish a simple interaction between the two 
 }
 ```
 
-#### Federation 2
+* **Federation 2**
 
 ```json
 {
@@ -187,3 +185,341 @@ By following these steps, you'll establish a simple interaction between the two 
 "mongo_db_port": 27019,
 "mosquitto_port": 1885
 }
+```
+---
+
+**Step 3: Start the Containers**
+
+1. **Navigate to the `brokers` folder** of each federation:  
+
+   ```bash
+   cd brokers
+   ```
+
+2. **Start the Docker containers**:  
+
+   ```bash
+   docker-compose up
+   ```
+
+3. To run the containers in **detached mode** (background), use:  
+
+   ```bash
+   docker-compose up -d
+   ```
+
+---
+
+**Step 4: Run the Monitoring Services**
+
+1. Access the **Run Monitoring Services** section in the API documentation for each federation node.
+
+2. **Execute the Run Monitoring** function to start monitoring services.
+
+3. **Verify** that all monitoring processes are active and running as expected, you will see on the terminal two messages :  
+    Hello, Policy Synchronizer!
+    Hello, collaboration monitoring!
+
+---
+
+**Step 5: Context Registration for Each Federation**
+
+Each federation node requires context registration to manage federations, communities, data models, and functions.
+> [!NOTE]
+> Make sure to follow the exact order [Federation, Data Model, Community, Function etc.] because there are bidirectional relationships created automatically by the system that assume that this order has been followed.
+
+* **Federation 1**
+
+**Register Federation:**
+
+```json
+{
+  "federation_Id": "Federation1",
+  "name": "Federation1",
+  "topology": "star",
+  "structure": "hierarchy",
+  "areaCovered": "5000m2",
+  "number_Of_Nodes": 1,
+  "includes_Communities": [],
+  "uses_Interactions": []
+}
+```
+**Register Data Model:**
+
+```json
+{
+  "dataModel_Id": "datamodel1",
+  "name": "Brick Ontology",
+  "description": "A metadata schema designed for buildings.",
+  "format": "TTL",
+  "specific_Ontology": "Brick",
+  "ontology_Version": "1.3",
+  "ontology_URL": "https://brickschema.org/ontology/1.3/Brick.ttl"
+}
+```
+
+**Register Community:**
+
+```json
+{
+  "community_Id": "Community1",
+  "name": "Community1",
+  "connection_Details": {
+    "endpoint": "localhost:1888",
+    "protocol": "MQTT"
+  },
+  "origin": "France",
+  "role_In_Federation": "Occupancy Data Provider",
+  "has_Data_Models": ["datamodel1"],
+  "part_Of_Federation": "Federation1",
+  "geographical_Location": ""
+}
+```
+
+**Register Function:**
+
+```json
+{
+  "function_Id": "convert_ngsi_ld_to_brick1",
+  "call_Function": "convert_ngsi_ld_to_brick",
+  "description": "Converts NGSI-LD data model to Brick.",
+  "From_model": "NGSI-LD",
+  "To_model": "Brick",
+  "Version": "1.0",
+  "usage_Guide": "Accepts JSON input, outputs TTL format.",
+  "packages": ["rdflib", "datetime", "json"]
+}
+```
+
+
+
+* **Federation 2**
+
+**Register Federation:**
+
+```json
+{
+  "federation_Id": "Federation2",
+  "name": "Federation2",
+  "topology": "ring",
+  "structure": "hierarchical",
+  "areaCovered": "6000m2",
+  "number_Of_Nodes": 1,
+  "includes_Communities": [],
+  "uses_Interactions": []
+}
+```
+
+**Register Data Model:**
+
+```json
+{
+  "dataModel_Id": "datamodel2",
+  "name": "NGSI-LD",
+  "description": "A metadata schema for weather observations, facilitating semantic interoperability.",
+  "format": "JSON",
+  "specific_Ontology": "https://schema.org/Weather",
+  "ontology_Version": "1.0",
+  "ontology_URL": "https://schema.org/docs/weather.html"
+}
+```
+
+**Register Community:**
+
+```json
+{
+  "community_Id": "Community2",
+  "name": "Community2",
+  "connection_Details": {
+    "endpoint": "http://localhost:1032/ngsi-ld/v1/entities",
+    "protocol": "HTTP"
+  },
+  "origin": "France",
+  "role_In_Federation": "Weather Data Provider",
+  "has_Data_Models": ["datamodel2"],
+  "part_Of_Federation": "Federation2",
+  "geographical_Location": ""
+}
+```
+
+**Register Function:**
+
+```json
+{
+  "function_Id": "convert_brick_to_ngsi_ld2",
+  "call_Function": "convert_brick_to_ngsi_ld",
+  "description": "This function converts Brick data into NGSI-LD format.",
+  "From_model": "Brick",
+  "To_model": "NGSI-LD",
+  "Version": "1.0",
+  "usage_Guide": "Accepts TTL input, outputs JSON format.",
+  "packages": ["rdflib", "datetime", "json"]
+}
+```
+
+---
+
+**Step 6: Policy Registration for Each Federation**
+
+Each federation requires policies to control the sharing and forwarding of data. The following policies allow federations to share data publicly or with specific federations. These policies should be registered using the **Create Publish Policy** endpoint in the **Policy Management** section of each federation's API.
+
+**Federation 1**
+
+**Register Policy:**
+```json
+{
+  "policy_ID": "Policy1",
+  "name": "Policy1",
+  "description": "This policy allows sharing and forwarding data publicly.",
+  "permittedContextTypes": ["community", "federation", "policies", "functions", "datamodels"],
+  "sharingRules": [
+    {"federation": "Federation2", "canReceive": true, "canForward": true},
+    {"federation": "public", "canReceive": true, "canForward": true}
+  ],
+  "modifiedBy": "",
+  "Geographic_Restrictions": []
+}
+```
+
+**Federation 2**
+
+**Register Policy:**
+```json
+{
+  "policy_ID": "Policy2",
+  "name": "Policy2",
+  "description": "This policy allows sharing and forwarding data publicly.",
+  "permittedContextTypes": ["community", "federation", "policies", "functions", "datamodels"],
+  "sharingRules": [
+    {"federation": "public", "canReceive": true, "canForward": true}
+  ],
+  "modifiedBy": "",
+  "Geographic_Restrictions": []
+}
+```
+---
+
+**Step 7: Collaboration Initiation Between Federations**
+
+Collaboration initiation allows federations to exchange data and context. The following instructions outline how to initiate collaboration requests between federations using the **Initiate Collaboration** endpoint in the API documentation.
+
+#### Federation 1 → Federation 2
+
+**Request Body:**
+
+```json
+{
+  "destination_broker": "localhost",
+  "destination_port": 1885,
+  "receiver_Fed_ID": "Federation2",
+  "details": "Federation1 sends Collaboration Request to Federation2",
+  "policy_ID": "Policy1"
+}
+```
+---
+
+**Step 8: Manual Context Exchange (Fallback)**
+
+Due to a recent critical bug, a **manual context exchange** is required for interactions to work correctly. Follow these steps to perform the manual context exchange:
+
+1. In **Federation 1's `app.py`**, use the **Context Exchange After Collaboration** endpoint.
+
+2. Specify **"Federation2"** as the target for context exchange and run the endpoint.
+
+This will initiate a context exchange between **Federation 1** and **Federation 2** using the target federation's ID. The exchange respects the data exchange policy, so if the policy does not allow it, the exchange will fail.
+
+To make sure that these two federations exchange the context:
+
+1. In Federation 1's app.py, use the Context Exchange After Collaboration endpoint with "Federation2" as the target.
+
+2. In Federation 2's app.py, run the endpoint with "Federation1" as the target.
+
+---
+
+### Testing Data Interaction Between Communities
+
+This section describes how **Community1** in **Federation 1** can interact with **Community2** in **Federation 2** to get occupancy data and convert it from the **NGSI-LD** data model to the **Brick** data model.  
+
+To enable data interaction between the federations, you first need to configure the community endpoints.
+
+**Download the Community Endpoints**
+Download the required community endpoint folders from the repository:
+➡ [Community Endpoints](https://github.com/satrai-lab/ccduit/tree/completed_CCDUIT/Communities)
+
+Ensure you have the following folders on your local machine:
+`community1_endpoint`
+`community2_endpoint`
+
+These endpoints will facilitate communication between the federations, allowing them to exchange data efficiently.
+
+---
+
+**Step 1: Set Up Community2 Endpoint**
+
+1. **Open a terminal** and navigate to the `community2_endpoint` folder:
+
+    ```bash
+    cd community2_endpoint
+    ```
+
+2. **Start the Docker container:**
+
+   ```bash
+   docker-compose up -d
+   ```
+
+3. **Run the script** to upload synthetic occupancy observations:
+
+   ```bash
+   python3 community2_Occupancy.py
+   ```
+
+   This uploads synthetic occupancy data in **JSON format** to the broker.
+
+---
+
+### Step 2: Set Up Community1 Endpoint
+
+1. **Open another terminal** and navigate to the `community1_endpoint` folder:
+
+   ```bash
+   cd community1_endpoint
+   ```
+
+2. **Start the Docker container:**
+
+   ```bash
+   docker-compose up -d
+   ```
+
+3. **Verify the data** in **TTL format** by running:
+
+   ```bash
+   python3 verify.py
+   ```
+---
+
+**Step 3: Create Data Interaction**
+
+1. Ensure that **Federation 1's `app.py`** is running.
+
+2. Go to the **Data Interaction Management** section in the API and use the **Create Interaction** endpoint with the following request body:
+
+   ```json
+   {
+     "initiated_By": "Federation1",
+     "from_community": "Community2",
+     "towards": "Community1",
+     "Interaction_Type": "community",
+     "Interaction_Status": "active",
+     "source_data_model": "NGSI-LD",
+     "target_data_model": "Brick",
+     "sourcepath": "/?type=OccupancyReading",
+     "destpath": "community2/occupancy"
+   }
+   ```
+
+   This interaction converts the occupancy data from **NGSI-LD (JSON)** to **Brick (TTL)** and stores it in **Community1's endpoint**.
+   You should be able to see the interaction happening in the terminal windows of each community that you have opened.
+
+---
