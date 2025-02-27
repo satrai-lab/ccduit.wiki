@@ -399,11 +399,11 @@ Each federation requires policies to control the sharing and forwarding of data.
 ```
 ---
 
-**Step 7: Collaboration Initiation Between Federations**
+### **Collaboration Initiation Between Federations**
 
 Collaboration initiation allows federations to exchange data and context. The following instructions outline how to initiate collaboration requests between federations using the **Initiate Collaboration** endpoint in the API documentation.
 
-#### Federation 1 → Federation 2
+**Federation 1 → Federation 2**
 
 **Request Body:**
 
@@ -418,7 +418,7 @@ Collaboration initiation allows federations to exchange data and context. The fo
 ```
 ---
 
-**Step 8: Manual Context Exchange (Fallback)**
+**Manual Context Exchange (Fallback)**
 
 Due to a recent critical bug, a **manual context exchange** is required for interactions to work correctly. Follow these steps to perform the manual context exchange:
 
@@ -478,7 +478,7 @@ These endpoints will facilitate communication between the federations, allowing 
 
 ---
 
-### Step 2: Set Up Community1 Endpoint
+**Step 2: Set Up Community1 Endpoint**
 
 1. **Open another terminal** and navigate to the `community1_endpoint` folder:
 
