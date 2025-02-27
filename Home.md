@@ -17,7 +17,7 @@ Our CCDUIT prototype depends on various technologies and tools including:
 # **Get CCDUIT!**
 Discover the most updated version of CCDUIT on our [Prototype Implementation](https://github.com/satrai-lab/ccduit) page.
 
-# **Setting Up CCDUIT**
+# **Set Up and Use CCDUIT**
 * [Getting Started With the CCDUIT prototype](https://github.com/satrai-lab/ccduit/wiki/Tutorials#getting-started-with-the-ccduit-prototype
 )
 * [Installation](https://github.com/satrai-lab/ccduit/wiki/Tutorials#installation)
