@@ -8,4 +8,8 @@ you can download it from [here](https://hal.science/hal-04514045v1)
 **2. Adaptive and interoperable federated data spaces: an implementation experience**  
 Nikolaos Papadakis, Niemat Khoder, Daphne Tuncer, Kostas Magoutis, Georgios Bouloukakis.  
 20th International Conference on Software Engineering for Adaptive and Self-Managing Systems (SEAMS 2025), Apr 2025, Ottawa, Canada.  
-you can download it from [here](https://hal.science/hal-04936323v1)   
+you can download it from [here](https://hal.science/hal-04936323v1)  
+
+***
+[Previous Tutorials](https://github.com/satrai-lab/ccduit/wiki/Tutorials)
+[Next Contact Us](https://github.com/satrai-lab/ccduit/wiki/Contact-Us)
