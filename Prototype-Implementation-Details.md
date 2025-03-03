@@ -308,3 +308,8 @@ The **monitoring process** begins by retrieving the **policy ID** from the **int
 Additionally, **monitor_Interaction() ensures fault tolerance** by periodically verifying that the **interaction process is still active** and that no unexpected failures have occurred. If the interaction process crashes or encounters errors, this function **logs the event**, **notifies the system**, and attempts to **restart or safely terminate** the interaction.  
 
 By continuously enforcing **policy compliance and interaction stability**, **monitor_Interaction()** guarantees that federations maintain **secure and controlled data exchanges**, preventing unauthorized interactions and ensuring **dynamic policy enforcement in real time**. 
+
+***
+
+[Previous CCDUIT Architecture](https://github.com/satrai-lab/ccduit/wiki/CCDUIT-Architecture)
+[Next Tutorials](https://github.com/satrai-lab/ccduit/wiki/Tutorials)
