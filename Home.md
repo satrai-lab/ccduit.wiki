@@ -6,14 +6,6 @@ Welcome to the CCDUIT Wiki, a tool designed to facilitate seamless data exchange
 * Links for further understanding and reading.
 * Contact information for any queries or contributions.
 
-# **Dependencies**
-Our CCDUIT prototype depends on various technologies and tools including:
-* Mosquitto
-* Orion-LD 
-* NGSI-LD information model
-* A suitable server or local machine
-* A recent python distribution
-
 # **Get CCDUIT!**
 Discover the most updated version of CCDUIT on our [Prototype Implementation](https://github.com/satrai-lab/ccduit) page.
 
@@ -23,6 +15,14 @@ Discover the most updated version of CCDUIT on our [Prototype Implementation](ht
 * [Installation](https://github.com/satrai-lab/ccduit/wiki/Tutorials#installation)
 * [Configuration](https://github.com/satrai-lab/ccduit/wiki/Tutorials#configuration)
 * [Demos](https://github.com/satrai-lab/ccduit/wiki/Tutorials#demos)
+
+# **Dependencies**
+Our CCDUIT prototype depends on various technologies and tools including:
+* Mosquitto
+* Orion-LD 
+* NGSI-LD information model
+* A suitable server or local machine
+* A recent python distribution
 
 # **Contributing**
 We highly appreciate and welcome contributions! For more information on how to contribute, please visit our [Contact Us](https://github.com/satrai-lab/ccduit/wiki/Contact-Us) page.
