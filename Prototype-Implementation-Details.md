@@ -25,7 +25,7 @@ For a deeper understanding of **NGSI-LD**, its framework, and the importance of 
 ### 🏛️ Context Management Service  
 The codebase includes a service (`Context_Management_Service.py`) that primarily manages **context about the federated data space** within CCDUIT. It leverages an NGSI-LD-based **RESTful API** to manage context within the **knowledge base**, which is implemented as an **Orion-LD Docker container**.
 
-This service hosts the **NGSI-LD API**, responsible for **registering, updating, retrieving, and deleting context data** for federated data spaces. This includes managing entities such as **federations, communities, and data models**. Additionally, the service implements **bidirectional relationships** between these context entities, as illustrated in the diagram below:
+This service hosts the **NGSI-LD API**, responsible for **registering, updating, retrieving, and deleting context data** for federated data spaces. This includes managing entities such as **federations, communities, and data models**. Additionally, the service implements **bidirectional relationships** between these context entities, as illustrated in the diagram below:  
 
 ![Property Graph Diagram](https://github.com/satrai-lab/ccduit/blob/main/images/diagram1.png)
 
@@ -147,6 +147,7 @@ Each **policy entity** maintains two key relationships with the **Federation ent
    - Additionally, a policy can **grant public access** for **receiving and forwarding data**.
 
 📌 **Diagram Representation:**  
+
 ![Policy Graph](https://github.com/satrai-lab/ccduit/blob/main/images/diagram2.png)
 
 ---
@@ -187,6 +188,7 @@ These **converter functions** play a crucial role in **data transformation** bet
 }
 ```
 📌 **Diagram Representation:**  
+
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram3.png)
 
 
@@ -233,6 +235,7 @@ When an admin **creates a collaboration request**, an **NGSI-LD request entity**
 }
 ```
 📌 **Diagram Representation:**  
+
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram5.png)
 
 ## 🔄 Interaction Handling Service  
@@ -285,6 +288,7 @@ The **built-in NGSI-LD API** allows users to:
 }
 ```
 📌 **Diagram Representation:**  
+
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram6.png)
 
 ## ⚡ `app.py` – User API Layer  
