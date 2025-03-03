@@ -473,9 +473,7 @@ After **successful collaboration**, federations **manually exchange their contex
    ```python
    Context_Exchange_Service.py
    ```
-  * this service retrieves **all federations, communities, and data models** which represent the context of the current federation and its collaborating federations based on **policy permissions**. The module then **shares the current federation’s context** with the newly added federation, ensuring that all **context exchanges respect its policy rules**. Since the current federation also **stores context about other federations**, it verifies whether their **policies allow sharing** and **determines what type of context (federations, communities, or data models) can be exchanged**.
-
----
+  * This service retrieves **all federations, communities, and data models** which represent the context of the current federation and its collaborating federations based on **policy permissions**. The module then **shares the current federation’s context** with the newly added federation, ensuring that all **context exchanges respect its policy rules**. Since the current federation also **stores context about other federations**, it verifies whether their **policies allow sharing** and **determines what type of context (federations, communities, or data models) can be exchanged**.
 
 🔄 This structured workflow ensures that federations:
   - ✅ **Synchronize policies**
