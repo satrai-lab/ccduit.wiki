@@ -305,3 +305,8 @@ This entire process ensures seamless interoperability between communities by dyn
 ***
 
 ### Interaction Monitoring 
+The monitor_Interaction() function is responsible for continuously monitoring an active interaction to ensure that it remains compliant with federation policies. Once an interaction is initiated, this function subscribes to the policy topic associated with the interaction to detect any updates or modifications to the governing policies. Since interactions are governed by predefined sharing rules, any change in the policy—such as revoking access, modifying sharing permissions, or restricting data flow—can invalidate the interaction, requiring immediate action.
+
+The monitoring process begins by retrieving the policy ID from the interaction entity stored in the Knowledge Base (KB) and subscribing to the relevant MQTT topic where policy updates are published. If a policy update is detected, the function retrieves the new policy definition and evaluates whether the interaction is still permitted under the updated rules. If the new policy restricts or prohibits data exchange, monitor_Interaction() triggers terminate_Interaction(), which immediately stops the interaction, remove it from the KB, and updates its status to "Terminated" in the federation’s records.
+
+By continuously enforcing policy compliance and interaction stability, monitor_Interaction() guarantees that federations maintain secure and controlled data exchanges, preventing unauthorized interactions and ensuring dynamic policy enforcement in real time. 
