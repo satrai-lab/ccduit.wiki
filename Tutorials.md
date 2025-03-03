@@ -526,5 +526,5 @@ These endpoints will facilitate communication between the federations, allowing 
 
 ***
 
-[Previous CCDUIT Implementation Details ](https://github.com/satrai-lab/ccduit/wiki/Prototype-Implementation-Details)
-[Next Publications](https://github.com/satrai-lab/ccduit/wiki/Publications)
+🔹 [Previous CCDUIT Implementation Details ](https://github.com/satrai-lab/ccduit/wiki/Prototype-Implementation-Details)  
+🔹 [Next Publications](https://github.com/satrai-lab/ccduit/wiki/Publications)
