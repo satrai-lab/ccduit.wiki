@@ -1,7 +1,7 @@
 # **Getting Started with CCDUIT**
 Welcome to the CCDUIT Wiki, a tool designed to facilitate seamless data exchange between federated data space. This quick-start guide will provide:
 * Overview about CCDUIT architecture and its main functionalities.
-* A step-by-step guide to setting up the CCDUITprototype.
+* A step-by-step guide to setting up the CCDUIT prototype.
 * Detailed information about the implementation of CCDUIT.
 * Links for further understanding and reading.
 * Contact information for any queries or contributions.
