@@ -1,43 +1,72 @@
-# **Getting Started with CCDUIT**
-Welcome to the CCDUIT Wiki, a tool designed to facilitate seamless data exchange between federated data space. This quick-start guide will provide:
-* Overview about CCDUIT architecture and its main functionalities.
-* A step-by-step guide to setting up the CCDUIT prototype.
-* Detailed information about the implementation of CCDUIT.
-* Links for further understanding and reading.
-* Contact information for any queries or contributions.
+# 🚀 **Getting Started with CCDUIT**  
 
-# **Get CCDUIT!**
-Discover the most updated version of CCDUIT on our [Prototype Implementation](https://github.com/satrai-lab/ccduit) page.
+Welcome to the **CCDUIT Wiki**, a tool designed to **facilitate seamless data exchange between federated data spaces**.  
 
-# **Set Up and Use CCDUIT**
-* [Getting Started With the CCDUIT prototype](https://github.com/satrai-lab/ccduit/wiki/Tutorials#getting-started-with-the-ccduit-prototype
-)
-* [Installation](https://github.com/satrai-lab/ccduit/wiki/Tutorials#installation)
-* [Configuration](https://github.com/satrai-lab/ccduit/wiki/Tutorials#configuration)
-* [Demos](https://github.com/satrai-lab/ccduit/wiki/Tutorials#demos)
+### 📌 This quick-start guide covers:  
+✔ **Overview of CCDUIT architecture and functionalities**  
+✔ **Step-by-step setup guide for the CCDUIT prototype**  
+✔ **Detailed information about CCDUIT's implementation**  
+✔ **Links for further reading and deeper understanding**  
+✔ **Contact information for inquiries and contributions**  
 
-# **Dependencies**
-Our CCDUIT prototype depends on various technologies and tools including:
-* Mosquitto
-* Orion-LD 
-* NGSI-LD information model
-* A suitable server or local machine
-* A recent python distribution
+---
 
-# **Contributing**
-We highly appreciate and welcome contributions! For more information on how to contribute, please visit our [Contact Us](https://github.com/satrai-lab/ccduit/wiki/Contact-Us) page.
+# 📥 **Get CCDUIT!**  
 
-# **Community**
-CCDUIT is a growing project and we value the input and involvement of our community. If you have any questions, suggestions or just want to chat about CCDUIT, don’t hesitate to get in touch with us via our [Contact Us](https://satrai-lab.github.io/ccduit/ContactUs/) page.
+Discover the **latest version of CCDUIT** on our **[Prototype Implementation](https://github.com/satrai-lab/ccduit)** page.  
 
-Don’t forget to explore our [Related Publications](https://github.com/satrai-lab/ccduit/wiki/Publications) for more insights and stay updated on our future plans on our [Future Developments](https://github.com/satrai-lab/ccduit/wiki/Roadmap) page
+---
 
+# ⚙️ **Set Up and Use CCDUIT**  
 
-***
-> [!CAUTION]
->**_Please note that this Wiki is a work in progress and there might be missing information that will be added at a later date._**
+Follow these guides to **install, configure, and use CCDUIT effectively**:  
 
-***
-[Next CCDUIT Architecture](https://github.com/satrai-lab/ccduit/wiki/CCDUIT-Architecture)
+- 📖 [**Getting Started With the CCDUIT Prototype**](https://github.com/satrai-lab/ccduit/wiki/Tutorials#getting-started-with-the-ccduit-prototype)  
+- 🛠️ [**Installation Guide**](https://github.com/satrai-lab/ccduit/wiki/Tutorials#installation)  
+- ⚙️ [**Configuration Guide**](https://github.com/satrai-lab/ccduit/wiki/Tutorials#configuration)  
+- 🎥 [**Demos & Use Cases**](https://github.com/satrai-lab/ccduit/wiki/Tutorials#demos)  
+
+---
+
+# 🔗 **Dependencies**  
+
+CCDUIT relies on **various technologies and tools** for its implementation:  
+
+- **Mosquitto** – MQTT broker for message exchange  
+- **Orion-LD** – NGSI-LD Context Broker  
+- **NGSI-LD Information Model** – Standardized data representation  
+- **A suitable server or local machine** – For deployment  
+- **A recent Python distribution** – Required for execution  
+
+---
+
+# 🤝 **Contributing**  
+
+We **welcome contributions** from the community! Whether it's **bug fixes, feature improvements, or documentation updates**, your help is valuable.  
+
+📌 Learn more on how to contribute by visiting our **[Contact Us](https://github.com/satrai-lab/ccduit/wiki/Contact-Us)** page.  
+
+---
+
+# 🌍 **Community**  
+
+CCDUIT is a **growing project**, and we value **your input and involvement**.  
+
+💬 Have **questions, suggestions, or feedback**? Connect with us via our **[Contact Us](https://satrai-lab.github.io/ccduit/ContactUs/)** page.  
+
+📚 Explore our **[Related Publications](https://github.com/satrai-lab/ccduit/wiki/Publications)** for research insights.  
+🚀 Stay updated on our **[Future Developments](https://github.com/satrai-lab/ccduit/wiki/Roadmap)** page.  
+
+---
+
+## ⚠️ **Important Notice**  
+
+> [!CAUTION]  
+> 📢 _This Wiki is a work in progress! Some information may be missing and will be added later._  
+
+---
+
+🔹 **[Next: CCDUIT Architecture](https://github.com/satrai-lab/ccduit/wiki/CCDUIT-Architecture)**  
+
 
 
