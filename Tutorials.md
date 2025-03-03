@@ -523,3 +523,8 @@ These endpoints will facilitate communication between the federations, allowing 
    You should be able to see the interaction happening in the terminal windows of each community that you have opened.
 
 ---
+
+***
+
+[Previous CCDUIT Implementation Details ](https://github.com/satrai-lab/ccduit/wiki/Prototype-Implementation-Details)
+[Next Publications](https://github.com/satrai-lab/ccduit/wiki/Publications)
