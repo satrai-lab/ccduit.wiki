@@ -222,11 +222,25 @@ These modules work together to ensure **context and policy synchronization** dur
 
 At its core, the Synergy Engine is a Mosquitto broker, running as a Docker container, with these modules interacting with it to fulfill its primary role.    
 
-Currently, **only policy synchronization has been implemented**, while **context synchronization** is yet to be developed.    
+Currently, **only policy synchronization has been implemented**, while **context synchronization** is yet to be developed.   
 
-To explain the implementation of each module, we will consider two key phases:  
-**1. Collaboration Phase**  
-**2. Interaction Handling Phase**  
+### Policy Monitoring Module
+
+The `policy_monitoring.py` module is responsible for **monitoring, storing, and forwarding policies** between federations using **MQTT communication**. The process begins with the **`Policy_monitoring()`** function, which initializes an MQTT client (`policy_client`) and subscribes to **policy-related topics** (`Federation/+/Policy/#`) to detect **policy updates**. The logic behind this approach is that when a **federation creates a policy**, it **publishes it** on its **local broker** under the topic:  
+```plaintext
+Federation/Current_Federation_ID/Policy/Policy_ID
+```  
+Similarly, when the **current federation collaborates with another federation**, the **collaborating federation** **publishes its policy on the current federation’s broker** under the same topic:  
+```plaintext
+Federation/Current_Federation_ID/Policy/Policy_ID
+```  
+This ensures that the **current federation receives and stores** the policies of its collaborating federations, allowing for **policy synchronization and enforcement** across the network.  
+
+When a **policy update** is received, the **`on_message_policy(client, userdata, msg)`** function is triggered, which **parses the JSON policy** and processes it accordingly. First, the function **stores the policy** in the **Orion-LD Context Broker** using **`store_policy(policy)`**, ensuring only **newer versions** of the policy are retained by comparing timestamps. Next, it determines whether the policy **should be forwarded** by calling **`forward_policies_to_federations(policy, topic, publisher_ID)`**. This function **retrieves all federations** that the receiving federation **collaborates with** by calling **`fetch_response_by_federation(federation_id, current_federation_id_in_collab, publisherID)`**, which in turn calls **`fetch_response_by_federation_receiver(federation_id)`**. The logic behind this approach is that the function does not explicitly retrieve all collaborating federations from the KB in a single query. Instead, it **fetches collaboration responses** where the **current federation is the sender** that initiated the collaboration and the **status is active**, extracting the **receiver ID** which represents the collaborating federation. Additionally, it **fetches collaboration requests** where the **current federation is the receiver** and the **status is active**, extracting the **sender federation ID** that initiated the collaboration. This ensures that all **actively collaborating federations** are identified dynamically, without requiring a predefined list of collaborators.  
+To prevent redundant forwarding, the function **excludes the publisher ID**, meaning the federation that originally provided the policy **will not receive it again** from the federation that is currently processing the update. This prevents policy loops, ensuring that policies do not circulate indefinitely in the network. If policy **forwarding is allowed**, the function **`setup_bridge(SOURCE_BROKER, SOURCE_PORT, DESTINATION_BROKERS, SOURCE_TOPIC)`** is called to **establish MQTT bridges** between brokers, enabling **seamless policy synchronization** across federations. Once the policy is successfully **forwarded**, the **bridge disconnects**, ensuring **efficient message propagation** without creating unnecessary network congestion. The **entire workflow runs continuously**, guaranteeing **real-time policy synchronization** across federations while ensuring compliance with **policy-sharing rules** and **preventing redundant updates**.
+
+***
+
 ### 1. Collaboration Phase
 As previously discussed in the [Collaboration Initiation Service section](https://github.com/satrai-lab/ccduit/wiki/Prototype-Implementation-Details#collaboration-initiation-service), a federation initiates collaboration with another federation to enable data interaction and retrieval from communities belonging to the destination federation. However, an essential aspect that was not covered in that section is that collaboration cannot be successfully completed unless both federations run the `collaboration_monitoring` and `policy_monitoring` services. Regarding **collaboration monitoring**, each federation subscribes to two local MQTT topics:   
 `"urn:ngsi-ld:Federation:Federation_ID/Collaboration/requests/#"` to listen to collaboration requests sent by other federations and,    
