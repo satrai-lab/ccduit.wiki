@@ -1,10 +1,13 @@
-# Code Documentation
+# Code Documentation  
+
 ## Knowledge Base KB
 Before exploring the details of the API modules, it's essential to first discuss the storage unit, as every API interacts with it to manage and store the context it is responsible for.
 
 In **CCDUIT**, all context is represented using the **NGSI-LD data model** in **JSON-LD format**. To handle this efficiently, **the Knowledge Base (KB)** has been implemented as an **Orion-LD Docker container**, using the latest available version (`fiware/orion-ld:1.0.0`). This container provides a **built-in NGSI-LD API**, supporting CRUD operations to manage context.
 
 When data is posted to **Orion-LD**, it is efficiently stored in a **MongoDB Docker container** (`mongo:3.6`), which serves as its backend storage. **Orion-LD** optimizes data handling within **MongoDB**, reducing the complexity of database management and ensuring seamless integration with **context management APIs**. This setup enables a streamlined development process, allowing us to focus on API functionalities without dealing with low-level database operations.
+
+***
 
 ### NGSI-LD Framework
 As discussed, our software is built on the **NGSI-LD** **framework**. To better understand the following sections, we encourage you to familiarize yourself with **NGSI-LD**.
@@ -15,7 +18,10 @@ Within this framework, **NGSI-LD entities** follow a structured format where `id
 
 For a deeper understanding of **NGSI-LD**, its framework, and the importance of the `@context` property in entity representation, refer to this [detailed guide](https://ngsi-ld-tutorials.readthedocs.io/en/latest/index.html).
 
-## **Administration API and Gateway API**
+***
+
+## **Administration API and Gateway API**  
+
 ### Context Management Service
 
 The codebase includes a service (`Context_Management_Service.py`) that primarily manages context about the federated data space within CCDUIT. Essentially, it leverages an NGSI-LD based RESTful API to manage context within the knowledge base, which is implemented as an Orion-LD Docker container.
@@ -85,8 +91,9 @@ The lists below illustrates how Federation, Community and DataModel  are represe
   `"ontologyURL": { "type": "Property", "value": "https://schema.org/docs/weather.html" },   `  _// URL linking to ontology documentation_  
   `"ontologyVersion": { "type": "Property", "value": "1.0" },   ` _// Version of the ontology used_   
   `"associated_Communities": { "type": "Relationship", "object": ["urn:ngsi-ld:Community:Community2"] }   `  _// Communities using this data model_  
-`}`  
- 
+`}`   
+
+***
 
 ### Policy Management Service
 
@@ -156,6 +163,8 @@ During data interaction, the `check_data_model_mapping` function from this servi
 
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/diagram3.png)
 
+***
+
 ### Collaboration Initiation Service
 The Collaboration Initiation Service, implemented in the `Initiate_Collaboration_Service.py` file, allows the **federation administrator** to initiate collaboration with another federation. This process is managed through the `send_collaboration_request` function, which creates a **Collaboration Request** that is both **stored in the local knowledge base (KB)** and **published to the destination federation’s Mosquitto broker** on the following topic:
 `urn:ngsi-ld:Federation:{receiver_Fed_ID}/Collaboration/requests/{request_id}`
@@ -212,6 +221,8 @@ The `app.py` module serves as the **FastAPI** application within the software, p
 It does not contain any business logic; instead, it facilitates communication by handling user requests on one side and delegating them to the **business and data access layers** on the other. This structure ensures a clear separation of concerns and maintains a modular, scalable architecture.this is the module in the software that hosts a fastAPI, where ut allows user/admin to interact with, this is the user api layer that does not include any logic it interact with the user from a side and with the services that act as a buisiness and data access layer on the other side.  
 ![](https://github.com/satrai-lab/ccduit/blob/main/images/API_Sevice.png)
 
+***
+
 ## Synergy Engine
 The **Synergy Engine** is a crucial component implemented through three distinct modules:  
 `collaboration_monitoring.py`  
@@ -223,6 +234,8 @@ These modules work together to ensure **context and policy synchronization** dur
 At its core, the Synergy Engine is a Mosquitto broker, running as a Docker container, with these modules interacting with it to fulfill its primary role.    
 
 Currently, **only policy synchronization has been implemented**, while **context synchronization** is yet to be developed.   
+
+***
 
 ### Policy Monitoring Module
 
@@ -261,5 +274,7 @@ A key aspect of this process is that **sharing only the policy ID of the two fed
 After **successful collaboration**, federations must **manually exchange their context** since **automatic exchange has not yet been implemented**. Each federation’s admin must access the **context exchange service via `app.py`**, providing the **newly collaborated federation’s ID** (excluding the `"urn:..."` prefix). The API **communicates with `Context_Exchange_Service.py`**, which retrieves **all federations, communities, and data models** from the collaborating federation based on **policy permissions**. The module then **shares the current federation’s context** with the newly added federation, ensuring that all **context exchanges respect the policy rules**. Since the current federation also **maintains context about other federations**, it verifies whether their **policies allow sharing** and **determines what type of context (federations, communities, or data models) can be exchanged**.
 
 This structured workflow ensures that federations **synchronize policies**, **establish collaboration**, and **exchange contextual data efficiently**, **maintaining compliance with access control rules** while fostering **a distributed and interoperable federation ecosystem**. 
+
+***
 
 ### Interaction Handling
