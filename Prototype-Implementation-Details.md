@@ -332,73 +332,62 @@ The **`policy_monitoring.py`** module is responsible for:
 ✔ **Monitoring, storing, and forwarding policies** between federations.  
 ✔ **Utilizing MQTT communication** for real-time policy updates.  
 
-### 📡 How It Works  
-1. **`Policy_monitoring()` initializes an MQTT client** (`policy_client`).  
-2. It **subscribes** to **policy-related topics** (`Federation/+/Policy/#`) to detect updates.  
-3. When a **federation creates a policy**, it is **published** on its **local broker** under:  
-
-   ```plaintext
-   Federation/Current_Federation_ID/Policy/Policy_ID
-   ```  
-4. If the current federation collaborates with another, the collaborating federation’s policy is also published to its broker:
+🚀 The process begins with the **`Policy_monitoring()`** function, which initializes an MQTT client (`policy_client`) and to detect **policy updates** it subscribes to **policy-related topics**  
+``` bash
+Federation/+/Policy/# 
+```  
+The logic behind this approach is that when a **federation creates a policy**, it **publishes it** on its **local broker** under the topic:  
 ```plaintext
 Federation/Current_Federation_ID/Policy/Policy_ID
 ```  
-5. This ensures that federations store and synchronize policies, enforcing policy compliance across the network.
+Similarly, it identifies its collaborators who are eligible to receive policy updates based on the policy's permissions. If allowed, it locates these collaborators and publishes the updated policy to their respective local brokers under the same topic:
 
-## 🔄 Policy Synchronization Workflow  
-
-When a **policy update** is received, the **`on_message_policy(client, userdata, msg)`** function is triggered.  
-
-### 🛠️ Steps in Policy Synchronization  
-1. **Policy Parsing & Storage**  
-   - The function **parses the JSON policy**.  
+```plaintext
+Federation/Current_Federation_ID/Policy/Policy_ID
+```
+This ensures that the **current federation receives and stores** the policies of its collaborating federations, allowing for **policy synchronization and enforcement** across the network. 
+ 
+###  🔄 workflow of Policy Synchronization 
+When a **policy update** is received, the **`on_message_policy(client, userdata, msg)`** function is triggered:
+ - The function **parses the JSON policy**.  
    - Stores the policy in the **Orion-LD Context Broker** using:  
 
      ```python
      store_policy(policy)
      ```
-   - Ensures **only newer versions** of the policy are retained by **comparing timestamps**.  
+   - Ensures **only newer versions** of the policy are retained by **comparing timestamps**.
+  
+Next, It determines whether the policy **should be forwarded** by calling **`forward_policies_to_federations(policy, topic, publisher_ID)`** :  
+1. This function **retrieves all federations** that the receiving federation **collaborates with** by calling:
 
-2. **Determining Policy Forwarding**  
-   - Calls:  
+  ```python
+  fetch_response_by_federation(federation_id, current_federation_id_in_collab, publisherID)
+  ```
 
-     ```python
-     forward_policies_to_federations(policy, topic, publisher_ID)
-     ```
-   - Retrieves all **federations that the receiving federation collaborates with** using:  
+  * The above function, in turn, calls:
+    
+    ```python
+    fetch_response_by_federation_receiver(federation_id)
+    ```
+      * The logic behind this approach is that **retrieving all collaborating federations** but not explicit retrieval from the **KB** in a single query. Instead, it **fetches collaboration responses** with status is **active** where the **current federation is the sender** that initiated the collaboration, extracting the **receiver ID** which represents the collaborating federation. Additionally, it **fetches collaboration requests** with status is **active** where the **current federation is the receiver**, extracting the **sender federation ID** that initiated the collaboration. This ensures that all **actively collaborating federations** are identified dynamically, without requiring a predefined list of collaborators. 
+ 
+   * **To prevent redundant forwarding**, the function **excludes the publisher ID**, meaning the federation that originally provided the policy **will not receive it again** from the federation that is currently processing the update. This prevents policy loops, ensuring that policies do not circulate indefinitely in the network. 
 
-     ```python
-     fetch_response_by_federation(federation_id, current_federation_id_in_collab, publisherID)
-     ```
-
-3. **Dynamic Federation Discovery**  
-   - The function **does not explicitly fetch all collaborating federations** in a single query.  
-   - Instead, it:  
-     - Retrieves **active collaboration responses** where the **current federation is the sender** and extracts the **receiver federation ID**.  
-     - Retrieves **active collaboration requests** where the **current federation is the receiver** and extracts the **sender federation ID**.  
-
-4. **Preventing Policy Loops**  
-   - The function **excludes the publisher ID**, meaning the **original policy provider does not receive its own policy again**.  
-
-5. **Establishing MQTT Bridges** for Forwarding  
-   - If policy forwarding is **allowed**, the function:  
-
+2. **Establishing MQTT Bridges** for Forwarding Policy 
+   If policy forwarding is **allowed**, **Creates MQTT bridges** between brokers, enabling seamless **policy synchronization** by calling the function:  
      ```python
      setup_bridge(SOURCE_BROKER, SOURCE_PORT, DESTINATION_BROKERS, SOURCE_TOPIC)
-     ```
-
-   - **Creates MQTT bridges** between brokers, enabling seamless **policy synchronization**.  
-   - Once **policy forwarding is completed**, the bridge **disconnects** to:  
+     ``` 
+Once **policy forwarding is completed**, the bridge **disconnects** to:  
      - **Ensure efficient message propagation**  
      - **Avoid unnecessary network congestion**  
 
 📌 **This workflow runs continuously, guaranteeing:**  
 ✔ **Real-time policy synchronization across federations**  
 ✔ **Compliance with policy-sharing rules**  
-✔ **Prevention of redundant updates**  
+✔ **Prevention of redundant updates**   
 
----
+***
 
 ## 🤝 Collaboration Phase  
 
