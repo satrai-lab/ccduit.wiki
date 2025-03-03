@@ -494,68 +494,43 @@ The **`Interaction_Handling_Service.py`** module manages **real-time data exchan
 ✔ **Tracks interactions using process IDs stored in the Knowledge Base (KB)**  
 
 ### 🛠️ How It Works  
+**When an interaction is created**: 
 1. **Validation Phase**  
    - Checks whether the interaction **meets policy rules**.  
-   - Ensures that **specified communities exist** in the federations involved.  
+   - Ensures that **specified communities exist** in the federations involved.
+     - 🏛 **Community roles:**
+        - 📤 **Source community** → The entity that **provides the data**.
+        - 📥 **Destination community** → Belongs to the **federation that initiated the interaction** and is responsible for **receiving the data**.
+**If validation succeeds** :
+2. Querying the **Knowledge Base (KB)** for the **source and destination communities** to retrieve:
+   - The **protocol** (such as **MQTT/HTTP**) and **Community endpoints** (such as **server address and port**) are extracted from the **`connectionDetails`** property of each community entity and passed to `interaction_process()` function.
 
-2. **Interaction Process**  
+   - The **source and destination data models** (such as **NGSI-LD/Brick**)
+
+3. **Finding Data Conversion Function**:
+   -Based on the **source and destination data models** it calls the `find_mapping()`, it searches the KB for the corresponding **mapping function**, which is a **callable function stored in the KB**, while its **actual source code** resides in **`Function_Repository.py`** capable of transforming data from **source format** to **target format**. Once identified, this **conversion function** is passed to `interaction_process()` function which will automatically apply it  **in each iteration** of the interaction. 
+
+4. **Processes spawning**  
    - If validation succeeds, two **parallel processes** are launched:  
      - **`interaction_process()`** → **Manages data exchange & transformation**  
-     - **`monitor_Interaction()`** → **Monitors compliance with policies**  
-
-3. **Policy Compliance Monitoring**  
-   - **Listens for policy changes** affecting the interaction.  
-   - If policy restrictions arise, **triggers `terminate_Interaction()`** to **stop data flow immediately**.  
-
-### 📡 Data Transformation & Protocol Bridging  
-The **`interaction_process()`** function:  
-✔ **Supports MQTT & HTTP protocols**  
-✔ **Handles NGSI-LD ↔ Brick format conversion**  
-✔ **Uses `find_mapping()` to identify data transformation functions**  
-✔ **Automatically applies conversion on each data transfer**  
-
+     - **`monitor_Interaction()`** → **Monitors compliance with policies**
+  
+5. **Interaction Creation and Storage**:
+   - It creates the interaction entity by gathering data from the user, the information above, and the interaction process ID.
+   - It then stores the entity in the Knowledge Base (KB) for tracking and reference.
 ---
 
 ## 🚀 Interaction Engine  
 
-The **`create_interaction()`** function **initiates an interaction** by:  
-- **Retrieving and validating the required information**  
-- **Passing the request to `interaction_process()` for execution**  
+* The **`interaction_process()`** acts as the interaction engine.
 
-### 🔗 Steps in the Interaction Engine  
-1. **Retrieves:**  
-   - **Data path** from the interaction entity  
-   - **Source & destination protocols**  
-   - **Endpoints** from the Knowledge Base (KB)  
+Once `interaction_process()` is launched, it **handles protocol bridging** and **data transformation** based on the retrieved configurations. If the **source protocol is MQTT**, the function subscribes to the **MQTT topic** specified in the interaction entity as source path and **retrieves the actual data using the `on_message` function**. If a **data model conversion** is required, the **mapping function is called** before sending the data to the destination. If the **destination protocol is also MQTT**, the converted data is **published on the topic specified as destination path**. However, if the **destination protocol is HTTP**, the data is **sent using an HTTP POST request** to the **destination path provided in the interaction entity**.  
 
-2. **Validates:**  
-   - **Source community** (provides data)  
-   - **Destination community** (receives data)  
-   - **Protocol type & connection details**  
+If the **source protocol is HTTP**, `interaction_process()` periodically retrieves the data via an **HTTP GET request** from the **source path**. It is important to note that **the user should configure the retrieval period based on the expected data update frequency** to avoid excessive or insufficient data retrieval. Once the data is fetched, the function **determines whether a data model conversion is needed** before forwarding it. If the **destination protocol is MQTT**, an **MQTT client is created** to **publish the data to the destination topic**. If the **destination protocol is HTTP**, the data is **sent via an HTTP POST request** to the designated **destination path**.  
 
-3. **Applies Data Transformation (if needed):**  
-   - Searches for a **mapping function**  
-   - **Retrieves callable functions from the KB**  
-   - **Uses code stored in `Function_Repository.py`**  
-
----
-
-### 🔄 Data Flow Processing  
-
-✔ **If the source protocol is MQTT:**  
-   - Subscribes to the **MQTT topic**  
-   - **Retrieves data using `on_message()`**  
-   - Applies **mapping function** (if required)  
-   - **Publishes transformed data** on the destination topic  
-
-✔ **If the source protocol is HTTP:**  
-   - Periodically retrieves data via **HTTP GET requests**  
-   - **Applies transformations if necessary**  
-   - **Forwards data via HTTP POST or MQTT publish**  
-
-📌 **User must configure retrieval frequency to prevent excessive or insufficient data retrieval.**  
-
-This ensures **seamless interoperability** by dynamically adapting **data formats and protocols** while respecting federation policies.  
+- 🔄 This entire process ensures **seamless interoperability** between communities.
+- 🔧 It **dynamically adapts data formats and protocols** to facilitate communication.
+- 🔒 All operations respect **federation-defined policies**, ensuring compliance and security. 
 
 ---
 
@@ -567,18 +542,12 @@ The **`monitor_Interaction()`** function ensures **active interactions remain po
 ✔ **Triggering `terminate_Interaction()` if access is revoked**  
 
 ### 🔎 Monitoring Process  
-1. **Retrieves the policy ID** from the **interaction entity** in the KB.  
-2. **Subscribes to the relevant MQTT topic** for policy updates.  
-3. If a policy **modifies, revokes, or restricts** access:  
-   - **Immediately stops the interaction**  
-   - **Updates the interaction status to `"Terminated"`**  
-
-### ⚠️ Fault Tolerance  
-✔ **Verifies that the interaction process is still running**  
-✔ **Logs errors & notifies the system if failures occur**  
-✔ **Attempts to restart or terminate faulty interactions**  
-
-By enforcing **policy compliance and real-time interaction stability**, **`monitor_Interaction()`** safeguards federations from **unauthorized data exchanges** while enabling **dynamic, policy-driven interoperability**.  
+The **monitoring process** begins by retrieving the **policy ID** from the **interaction entity** stored in the **Knowledge Base (KB)** and subscribing to the relevant **MQTT topic** where policy updates are published. If a **policy update is detected**, the function **retrieves the new policy definition** and evaluates whether the **interaction is still permitted** under the updated rules. If the new policy **restricts or prohibits data exchange**, `monitor_Interaction()` triggers **`terminate_Interaction()`**, which **immediately stops the interaction**, removes it from the KB, and **updates its status** to `"Terminated"` in the federation’s records.  
+ 
+♾️ By continuously enforcing **policy compliance and interaction stability**, **monitor_Interaction()**: 
+- 🔄 Ensures **controlled data exchanges** between federations.
+- 🚫 Prevents **unauthorized interactions**, ensuring data integrity.
+- ⚡ Enables **real-time dynamic policy enforcement**.  
 
 ---
 
