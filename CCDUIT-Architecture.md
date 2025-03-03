@@ -60,3 +60,7 @@ updates in real-time. This approach ensures that all federations operate with th
 ***
 > [!NOTE]
 > _**Be sure to read the full paper of CCDUIT for detailed explanation about the architectural design.**_
+
+*** 
+[Previous Home Page](https://github.com/satrai-lab/ccduit/wiki)
+[Next CCDUIT Implementation Details](https://github.com/satrai-lab/ccduit/wiki/Prototype-Implementation-Details)
