@@ -289,3 +289,19 @@ Similarly, for data model transformation, the function automatically applies the
 The monitoring process (monitor_Interaction()) ensures that the interaction remains compliant with policies throughout its execution. The function subscribes to policy topics and listens for any updates or modifications to the governing policies. If a policy change revokes permission for data exchange, monitor_Interaction() detects this and triggers terminate_Interaction(), which immediately stops the data exchange and updates the interaction entity in the KB to reflect the termination status.
 
 In essence, the Interaction_Handling_Service.py module provides a fully automated mechanism for protocol bridging, data model conversion, and policy-based data exchange, ensuring that federated systems remain interoperable while enforcing access control rules dynamically. The interaction process continuously transforms data while ensuring it adheres to federated governance policies, and the monitoring process safeguards against unauthorized data sharing, making the entire exchange secure, efficient, and policy-compliant. 
+
+***
+
+### Interaction Engine
+
+The create_interaction() function is responsible for initiating an interaction by retrieving and validating the necessary information before passing it to interaction_process(), which acts as the interaction engine. When an interaction is created, it retrieves the data path from the interaction entity, as well as the protocols and endpoints by querying the Knowledge Base (KB) for the source and destination communities. The source community is the entity that provides the data, while the destination community belongs to the federation that initiated the interaction and is responsible for receiving the data. The protocol type and connection details (such as the server address and port) are extracted from the connectionDetails property of each community entity. Additionally, the function retrieves the source and destination data models and searches the KB for the corresponding mapping function, which is a callable function stored in the KB, while its actual source code resides in Function_Repository.py. This function is then provided as an input to interaction_process(), ensuring that any necessary data transformation occurs dynamically throughout the interaction.
+
+Once interaction_process() is launched, it handles protocol bridging and data transformation based on the retrieved configurations. If the source protocol is MQTT, the function subscribes to the MQTT topic specified in the interaction entity and retrieves the actual data using the on_message function. If a data model conversion is required, the stored mapping function is applied before sending the data to the destination. If the destination protocol is also MQTT, the converted data is published on the topic specified in the interaction entity. However, if the destination protocol is HTTP, the data is sent using an HTTP POST request to the path provided in the interaction entity.
+
+If the source protocol is HTTP, interaction_process() periodically retrieves the data via an HTTP GET request from the source path. It is important to note that the user should configure the retrieval period based on the expected data update frequency to avoid excessive or insufficient data retrieval. Once the data is fetched, the function determines whether a data model conversion is needed before forwarding it. If the destination protocol is MQTT, an MQTT client is created to publish the data to the destination topic. If the destination protocol is HTTP, the data is sent via an HTTP POST request to the designated destination path.
+
+This entire process ensures seamless interoperability between communities by dynamically adapting data formats and protocols while respecting federation-defined policies. 
+
+***
+
+### Interaction Monitoring 
